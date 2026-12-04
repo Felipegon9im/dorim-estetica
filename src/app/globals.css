@@ -1,0 +1,39 @@
+/*
+ * Ordem das camadas: o CSS próprio do site (site.css) fica entre a base e os utilitários,
+ * então as classes do Tailwind sempre vencem quando usadas num componente.
+ * O "preflight" (reset) do Tailwind NÃO é carregado, para não alterar o visual existente.
+ */
+@layer theme, base, site, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "./site.css" layer(site);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Cores e fontes da marca disponíveis como classes do Tailwind (ex.: bg-offwhite, text-gold, font-display) */
+@theme {
+  --color-offwhite: #FBF8F0;
+  --color-beige: #F3E8D3;
+  --color-champagne: #E8D7B5;
+  --color-gold: #765725;
+  --color-gold-deep: #5F461D;
+  --color-ink: #302820;
+  --color-soft: #5E5245;
+
+  --font-display: var(--font-serif), "Playfair Display", Georgia, serif;
+  --font-body: var(--font-sans), "Inter", system-ui, sans-serif;
+
+  --ease-brand: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Galeria do topo */
+  --animate-kenburns: kenburns var(--slide-ms, 6500ms) linear forwards;
+  --animate-fill: fill 5000ms linear both;
+  --animate-rise: rise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+
+  @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.12); } }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns, .animate-rise { animation: none; }
+}
