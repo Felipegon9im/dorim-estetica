@@ -1,15 +1,17 @@
 "use client";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { hero, procedures } from "@/content/site";
+import Link from "next/link";
+import { site, hero, procedures } from "@/content/site";
 import { waLink } from "@/lib/wa";
+import { WhatsIcon, Arrow } from "./Icons";
 
 const slides = procedures.items;
 const pad = (n: number) => String(n).padStart(2, "0");
 /**
  * Galeria do topo (logo abaixo do menu), em Tailwind CSS.
  * Estrutura baseada no template "Carousel / Slider" do Flowbite (MIT): slides em fade,
- * setas laterais e indicadores — adaptada às cores e fontes da marca.
+ * setas e indicadores agrupados no canto — adaptada às cores e fontes da marca.
  * Troca automática a cada hero.slideMs; pausa com mouse em cima, foco do teclado, aba oculta,
  * e "reduzir movimento" do sistema. Aceita deslizar o dedo no celular e as setas do teclado.
  */
@@ -57,7 +59,7 @@ export default function HeroCarousel() {
       }}
     >
       <div
-        className="relative h-[min(74svh,780px)] min-h-[440px] w-full touch-pan-y overflow-hidden bg-champagne select-none"
+        className="relative h-[min(78svh,820px)] min-h-[520px] w-full touch-pan-y overflow-hidden bg-champagne select-none"
         style={{ "--slide-ms": `${hero.slideMs + 1500}ms` } as React.CSSProperties}
         onPointerDown={(e) => { startX.current = e.clientX; }}
         onPointerUp={(e) => {
@@ -75,7 +77,7 @@ export default function HeroCarousel() {
             aria-roledescription="slide"
             aria-label={`${n + 1} de ${slides.length}: ${sl.name}`}
             aria-hidden={n !== i}
-            className={`absolute inset-0 transition-[opacity,visibility] duration-1000 ease-brand ${
+            className={`absolute inset-0 transition-[opacity,visibility] duration-[1400ms] ease-brand ${
               n === i ? "visible z-10 opacity-100" : "invisible z-0 opacity-0"
             }`}
           >
@@ -92,44 +94,65 @@ export default function HeroCarousel() {
           </div>
         ))}
 
-        {/* Véu para leitura do texto */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-linear-to-t from-ink/85 via-ink/30 to-ink/0" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-linear-to-r from-ink/45 to-ink/0 md:via-ink/0" />
+        {/* Véus para leitura do texto: base escura + luz lateral discreta */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-linear-to-t from-ink/90 via-ink/35 via-45% to-ink/0" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-linear-to-r from-ink/55 via-ink/15 via-50% to-ink/0" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-linear-to-b from-ink/25 to-ink/0" />
 
         {hero.imagesArePlaceholder && (
-          <span className="absolute top-5 right-5 z-20 font-body text-[10px] font-medium tracking-[0.2em] text-offwhite/80 uppercase">
+          <span className="absolute top-5 right-5 z-20 font-body text-[10px] font-medium tracking-[0.2em] text-offwhite/75 uppercase">
             Imagens ilustrativas
           </span>
         )}
 
         {/* Legenda + controles */}
         <div className="absolute inset-x-0 bottom-0 z-20">
-          <div className="mx-auto flex max-w-[1240px] flex-col gap-8 px-[var(--gutter)] pb-16 md:flex-row md:items-end md:justify-between md:pb-12">
-            <div className="max-w-xl text-offwhite" aria-live={running ? "off" : "polite"}>
-              <p className="mb-3 flex items-center gap-3 font-body text-[11px] font-medium tracking-[0.24em] text-champagne uppercase">
-                <span><b className="font-semibold text-offwhite">{pad(i + 1)}</b> / {pad(slides.length)}</span>
-                <span aria-hidden="true" className="h-px w-6 bg-champagne/70" />
-                <span>{s.cat}</span>
+          <div className="mx-auto flex max-w-[1240px] flex-col gap-9 px-[var(--gutter)] pb-16 md:flex-row md:items-end md:justify-between md:pb-14">
+            <div className="max-w-2xl text-offwhite" aria-live={running ? "off" : "polite"}>
+              <p className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-[10.5px] font-medium tracking-[0.26em] text-champagne uppercase md:text-[11px]">
+                <span>{site.name}</span>
+                <span aria-hidden="true" className="h-px w-5 bg-champagne/60" />
+                <span>Estética avançada em {site.city}</span>
               </p>
-              <p key={s.name} className="animate-rise font-display text-4xl leading-[1.08] text-offwhite md:text-6xl">
+              <p className="mb-2 font-body text-[11px] font-medium tracking-[0.24em] text-offwhite/70 uppercase">{s.cat}</p>
+              <p key={s.name} className="animate-rise font-display text-[40px] leading-[1.04] text-offwhite text-balance md:text-7xl">
                 {s.name}
               </p>
-              <a
-                href={waLink(s.msg)}
-                target="_blank"
-                rel="noopener"
-                className="group mt-6 inline-flex min-h-11 items-center gap-3 border-b border-champagne/60 pb-1 font-body text-xs font-medium tracking-[0.16em] text-champagne uppercase no-underline transition-colors hover:border-offwhite hover:text-offwhite"
-              >
-                {procedures.cta}
-                <svg viewBox="0 0 24 24" className="size-4 transition-transform duration-500 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
+              <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+                <a
+                  href={waLink(s.msg)}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex min-h-[52px] items-center gap-3 rounded-[2px] bg-champagne px-6 font-body text-xs font-medium tracking-[0.16em] text-ink uppercase no-underline shadow-[0_14px_30px_-16px_rgba(0,0,0,.6)] transition-[background-color,transform] duration-500 ease-brand hover:-translate-y-0.5 hover:bg-offwhite"
+                >
+                  <WhatsIcon className="size-[18px]" />
+                  {procedures.cta}
+                </a>
+                <Link
+                  href={`/procedimentos/${s.slug}`}
+                  className="group inline-flex min-h-11 items-center gap-3 font-body text-xs font-medium tracking-[0.16em] text-offwhite uppercase no-underline"
+                >
+                  <span className="border-b border-offwhite/40 pb-1 transition-colors group-hover:border-champagne group-hover:text-champagne">Conhecer o procedimento</span>
+                  <Arrow className="size-4 transition-transform duration-500 group-hover:translate-x-1" />
+                </Link>
+              </div>
             </div>
 
-            {/* Indicadores (estilo Flowbite, em barras) */}
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2">
+            {/* Controles: setas + contador + indicadores em barra (base Flowbite) */}
+            <div className="flex items-center gap-4 md:gap-5">
+              <button
+                type="button"
+                onClick={() => go(i - 1)}
+                aria-label="Procedimento anterior"
+                className="hidden size-11 cursor-pointer items-center justify-center rounded-full border border-offwhite/35 bg-transparent text-offwhite transition-colors duration-300 hover:border-champagne hover:bg-offwhite/10 focus-visible:ring-2 focus-visible:ring-offwhite md:inline-flex"
+              >
+                <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+
+              <span className="font-body text-[11px] font-medium tracking-[0.2em] text-offwhite/70 tabular-nums" aria-hidden="true">
+                <b className="font-semibold text-offwhite">{pad(i + 1)}</b>
+              </span>
+              <div className="flex items-center gap-1.5">
                 {slides.map((sl, n) => (
                   <button
                     key={sl.name}
@@ -137,13 +160,13 @@ export default function HeroCarousel() {
                     aria-label={`Mostrar ${sl.name}`}
                     aria-current={n === i}
                     onClick={() => go(n)}
-                    className="group flex h-8 w-7 cursor-pointer items-center border-0 bg-transparent p-0 md:w-10"
+                    className="group flex h-10 w-8 cursor-pointer items-center border-0 bg-transparent p-0 md:w-11"
                   >
-                    <span className="relative block h-0.5 w-full overflow-hidden bg-offwhite/30 transition-colors group-hover:bg-offwhite/60">
+                    <span className={`relative block w-full overflow-hidden rounded-full bg-offwhite/25 transition-[height,background-color] duration-500 group-hover:bg-offwhite/55 ${n === i ? "h-[3px]" : "h-px"}`}>
                       <span
                         key={n === i ? `${i}-${running}` : n}
-                        className={`absolute inset-0 origin-left bg-offwhite ${
-                          n === i ? (running ? "animate-fill" : "scale-x-100") : n < i ? "scale-x-100" : "scale-x-0"
+                        className={`absolute inset-0 origin-left bg-champagne ${
+                          n === i ? (running ? "animate-fill" : "scale-x-100") : n < i ? "scale-x-100 bg-offwhite/70" : "scale-x-0"
                         }`}
                         style={n === i && running ? { animationDuration: `${hero.slideMs}ms` } : undefined}
                       />
@@ -151,31 +174,19 @@ export default function HeroCarousel() {
                   </button>
                 ))}
               </div>
+              <span className="font-body text-[11px] font-medium tracking-[0.2em] text-offwhite/60 tabular-nums" aria-hidden="true">{pad(slides.length)}</span>
+
+              <button
+                type="button"
+                onClick={() => go(i + 1)}
+                aria-label="Próximo procedimento"
+                className="hidden size-11 cursor-pointer items-center justify-center rounded-full border border-offwhite/35 bg-transparent text-offwhite transition-colors duration-300 hover:border-champagne hover:bg-offwhite/10 focus-visible:ring-2 focus-visible:ring-offwhite md:inline-flex"
+              >
+                <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
             </div>
           </div>
         </div>
-
-        {/* Setas (template Flowbite) */}
-        <button
-          type="button"
-          onClick={() => go(i - 1)}
-          aria-label="Procedimento anterior"
-          className="group absolute start-0 top-0 z-30 hidden h-[calc(100%-140px)] cursor-pointer items-center justify-center border-0 bg-transparent px-4 md:flex lg:px-6"
-        >
-          <span className="inline-flex size-12 items-center justify-center rounded-full bg-offwhite/20 text-offwhite backdrop-blur-sm transition-all duration-300 group-hover:bg-offwhite/40 group-focus-visible:ring-2 group-focus-visible:ring-offwhite">
-            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </span>
-        </button>
-        <button
-          type="button"
-          onClick={() => go(i + 1)}
-          aria-label="Próximo procedimento"
-          className="group absolute end-0 top-0 z-30 hidden h-[calc(100%-140px)] cursor-pointer items-center justify-center border-0 bg-transparent px-4 md:flex lg:px-6"
-        >
-          <span className="inline-flex size-12 items-center justify-center rounded-full bg-offwhite/20 text-offwhite backdrop-blur-sm transition-all duration-300 group-hover:bg-offwhite/40 group-focus-visible:ring-2 group-focus-visible:ring-offwhite">
-            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </span>
-        </button>
       </div>
     </section>
   );

@@ -33,7 +33,7 @@ export default function ProcVideo({ src, poster, focus }: { src: string; poster?
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         disablePictureInPicture
         aria-hidden="true"
         tabIndex={-1}

@@ -46,10 +46,12 @@ export const routes = [
 
 export const defaultMsg = "Olá, Dra. Doriam! Gostaria de agendar uma avaliação.";
 
+/** Links com "/" na frente funcionam na página inicial e nas páginas de cada procedimento. */
 export const nav = [
-  { href: "#procedimentos", label: "Procedimentos" },
-  { href: "#sobre", label: "Sobre mim" },
-  { href: "#contato", label: "Contato" },
+  { href: "/#procedimentos", label: "Procedimentos" },
+  { href: "/#sobre", label: "Sobre mim" },
+  { href: "/#avaliacao", label: "Avaliação" },
+  { href: "/#contato", label: "Contato" },
 ];
 
 export const hero = {
@@ -63,14 +65,47 @@ export const hero = {
   imagesArePlaceholder: true,
 };
 
+/** Três diferenciais da seção de apresentação — só informações já confirmadas no projeto. */
+export const highlights = [
+  { label: "Formação", text: "Enfermeira com pós-graduação em Estética Avançada" },
+  { label: "Atendimento", text: "Avaliação individual antes de qualquer procedimento" },
+  { label: "Consultório", text: "Agronômica, Florianópolis" },
+];
+
 /**
  * image/alt/focus alimentam o carrossel do topo.
  * PROVISÓRIO: fotos ilustrativas do Unsplash (licença gratuita) — não são pacientes da Dra. Doriam.
  * Para usar fotos reais (com autorização de imagem por escrito), salve em /public/img/procedimentos/
  * e troque por "/img/procedimentos/botox.jpg". focus ajusta o enquadramento (ex.: "50% 30%").
  */
+/**
+ * Conteúdo das páginas individuais. SÓ PREENCHA COM TEXTO APROVADO PELA DRA. DORIAM.
+ * Campo vazio = pendente: em desenvolvimento (npm run dev) aparece uma caixa tracejada
+ * "Pendente"; no site publicado o campo simplesmente não aparece.
+ */
+export type ProcContent = {
+  /** Entenda o procedimento */
+  what?: string;          // O que é?
+  how?: string;           // Como funciona?
+  goal?: string;          // Qual é o objetivo?
+  aspects?: string[];     // Quais aspectos estéticos busca abordar?
+  /** Importância e benefícios (sem garantir resultados) */
+  purpose?: string;       // Finalidade do procedimento
+  benefits?: string[];    // Possíveis benefícios
+  motivations?: string[]; // Necessidades estéticas que podem motivar a procura
+  /** Cuidados e orientações */
+  preparation?: string[];       // Preparação
+  aftercare?: string[];         // Cuidados posteriores
+  contraindications?: string[]; // Possíveis contraindicações e restrições
+  recommendations?: string[];   // Recomendações profissionais
+};
+
 export type Procedure = {
+  /** Endereço da página do procedimento: /procedimentos/<slug> */
+  slug: string;
   name: string; cat: string; desc: string; msg: string;
+  /** Conteúdo da página /procedimentos/<slug>. Ver ProcContent abaixo. */
+  content: ProcContent;
   image: string; alt: string; focus?: string;
   /** Opcional: vídeo de fundo do card na seção Procedimentos (sem áudio, em loop, sem controles). */
   video?: string;
@@ -86,10 +121,16 @@ export const procedures = {
   cta: "Pedir informações",
   items: [
     {
+      slug: "botox",
       name: "Botox",
       cat: "Facial",
       desc: "Toxina botulínica para suavizar linhas de expressão, com avaliação dos movimentos do rosto.",
       msg: "Olá, Dra. Doriam! Gostaria de informações sobre Botox.",
+      content: {
+        // Aprovado: frase da descrição. Demais campos: PENDENTE (aguardando a Dra.).
+        what: "Aplicação de toxina botulínica para suavizar linhas de expressão, com avaliação dos movimentos do rosto.",
+        aspects: ["Linhas de expressão do rosto"],
+      },
       image: "https://images.unsplash.com/photo-1746708810803-722593e53772",
       alt: "Aplicação de toxina botulínica na testa",
       focus: "50% 35%",
@@ -98,10 +139,15 @@ export const procedures = {
       poster: "/video/botox-poster.jpg",
     },
     {
+      slug: "jato-de-plasma",
       name: "Jato de plasma",
       cat: "Pele",
       desc: "Avaliação da pele e da área de interesse para definir se o procedimento é indicado para você.",
       msg: "Olá, Dra. Doriam! Gostaria de informações sobre jato de plasma.",
+      content: {
+        // PENDENTE: a descrição aprovada só fala da avaliação da pele. Aguardando textos da Dra.
+        aspects: ["Pele, na área de interesse definida na avaliação"],
+      },
       image: "https://images.unsplash.com/photo-1761819920857-7edc5e808fd3",
       alt: "Tratamento estético com aparelho na pele do rosto",
       focus: "60% 40%",
@@ -110,23 +156,33 @@ export const procedures = {
       poster: "/video/jato-plasma-poster.jpg",
     },
     {
+      slug: "harmonizacao-de-gluteos",
       name: "Harmonização de glúteos",
       cat: "Corporal",
       desc: "Planejamento individual voltado ao contorno e às proporções dos glúteos.",
       msg: "Olá, Dra. Doriam! Gostaria de informações sobre harmonização de glúteos.",
-      image: "https://images.unsplash.com/photo-1768839726634-b251cbe93703",
-      alt: "Silhueta feminina de costas, com as mãos na cintura",
-      focus: "50% 60%",
-      // Vídeo de fundo do card (original em /assets/gluteos.mp4; áudio removido).
-      video: "/video/gluteos.mp4",
-      poster: "/video/gluteos-poster.jpg",
-      videoFocus: "50% 62%",
+      content: {
+        goal: "Planejamento individual voltado ao contorno e às proporções dos glúteos.",
+        aspects: ["Contorno dos glúteos", "Proporções dos glúteos"],
+      },
+      // Foto enviada pela cliente (original em /assets/gluteonovaimagem.jfif).
+      image: "/img/procedimentos/gluteos.jpg",
+      alt: "Profissional de luvas realizando aplicação com seringa na região dos glúteos",
+      focus: "50% 45%",
+      // Vídeo gerado a partir da foto /assets/gluteonovaimagem.jfif (aproximação lenta, loop de 8 s).
+      video: "/video/gluteos-aplicacao.mp4",
+      poster: "/video/gluteos-aplicacao-poster.jpg",
+      videoFocus: "50% 40%",
     },
     {
+      slug: "gordura-localizada",
       name: "Tratamento de gordura localizada",
       cat: "Corporal",
       desc: "Avaliação das áreas que incomodam você e orientação sobre as opções de tratamento.",
       msg: "Olá, Dra. Doriam! Gostaria de informações sobre tratamento de gordura localizada.",
+      content: {
+        aspects: ["Áreas de gordura localizada que incomodam você"],
+      },
       image: "https://images.unsplash.com/photo-1761819922058-d15028ed9817",
       alt: "Tratamento corporal com aparelho na região do abdômen",
       focus: "40% 50%",
@@ -136,10 +192,14 @@ export const procedures = {
       videoFocus: "50% 50%",
     },
     {
+      slug: "subcisao-de-celulite",
       name: "Subcisão de celulite",
       cat: "Corporal",
       desc: "Avaliação das depressões da pele para identificar quais podem ter indicação de subcisão.",
       msg: "Olá, Dra. Doriam! Gostaria de informações sobre subcisão de celulite.",
+      content: {
+        aspects: ["Depressões da pele associadas à celulite"],
+      },
       image: "https://images.unsplash.com/photo-1790244561081-b3f7dddc32e8",
       alt: "Cuidado corporal nas pernas com rolo de massagem de madeira",
       focus: "50% 50%",
@@ -149,10 +209,14 @@ export const procedures = {
       videoFocus: "50% 55%",
     },
     {
+      slug: "secagem-de-microvasos",
       name: "Secagem de microvasos",
       cat: "Corporal",
       desc: "Avaliação dos vasinhos superficiais para orientar a indicação do procedimento.",
       msg: "Olá, Dra. Doriam! Gostaria de informações sobre secagem de microvasos.",
+      content: {
+        aspects: ["Vasinhos superficiais da pele"],
+      },
       image: "https://images.unsplash.com/photo-1773840356557-f8617677f2d9",
       alt: "Pernas femininas em fundo neutro",
       focus: "50% 40%",
@@ -164,8 +228,41 @@ export const procedures = {
   ] as Procedure[],
 };
 
+/**
+ * Textos comuns às páginas de procedimento (avaliação e chamada final).
+ * Derivados do texto "Sobre mim" já aprovado — REVISAR com a Dra. Doriam.
+ */
+export const procedureDetail = {
+  evaluation: [
+    "Cada pessoa tem características, histórico de saúde e objetivos diferentes. Por isso, nenhum procedimento é realizado sem uma avaliação individual.",
+    "Na avaliação, conversamos sobre seus objetivos, seu histórico de saúde e os cuidados envolvidos. É a partir dela que se define se existe indicação e qual plano faz sentido para você.",
+  ],
+  careFallback: "As orientações de preparo, os cuidados posteriores e as possíveis contraindicações são explicados individualmente na avaliação, de acordo com o seu caso.",
+  resultsNote: "Nenhum resultado é prometido ou garantido. A indicação depende da avaliação individual.",
+  ctaTitle: "Seu cuidado começa com uma boa avaliação.",
+  ctaText: "Entre em contato para esclarecer suas dúvidas e saber mais sobre a avaliação individualizada.",
+  ctaButton: "Agendar pelo WhatsApp",
+};
+
+/** Seção "Como funciona a avaliação". */
+export const steps = {
+  kicker: "Do primeiro contato ao plano",
+  title: "Como funciona a avaliação",
+  items: [
+    { n: "01", title: "Primeiro contato", text: "Você envia uma mensagem pelo WhatsApp, tira as dúvidas iniciais e combinamos o melhor horário para a avaliação." },
+    { n: "02", title: "Avaliação individual", text: "No consultório, conversamos sobre seus objetivos, seu histórico de saúde e os cuidados envolvidos." },
+    { n: "03", title: "Planejamento personalizado", text: "Quando há indicação, definimos um plano individual para você, respeitando suas características naturais." },
+  ],
+  note: "Nenhum procedimento é indicado sem avaliação.",
+};
+
 export const about = {
   kicker: "Sobre mim",
+  /** Só informações já confirmadas pela cliente (não acrescentar títulos sem confirmação). */
+  facts: [
+    { label: "Formação", text: "Enfermagem · Pós-graduação em Estética Avançada" },
+    { label: "Atendimento", text: "Consultório na Agronômica, Florianópolis" },
+  ],
   text: "Sou enfermeira, com pós-graduação em Estética Avançada. Na avaliação, conversamos sobre seus objetivos, seu histórico de saúde e os cuidados envolvidos para definir um plano individual.",
   cta: "Acompanhe no Instagram",
   /** Foto profissional da Dra. (original em /assets/Dra.png). photoFocus ajusta o enquadramento. */

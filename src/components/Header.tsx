@@ -25,7 +25,7 @@ export default function Header() {
   return (
     <header className={`hdr${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="hdr-bar wrap">
-        <a className="brand" href="#inicio" aria-label={`${site.name}, ${site.role} — início`} onClick={() => setOpen(false)}>
+        <a className="brand" href="/#inicio" aria-label={`${site.name}, ${site.role} — início`} onClick={() => setOpen(false)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/mark.png" alt="" width={44} height={44} />
           <span className="brand-txt">

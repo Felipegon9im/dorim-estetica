@@ -20,8 +20,37 @@ export const Insta = ({ className }: P) => (
     <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
   </svg>
 );
-export const Arrow =({ className }: P) => (
+export const Arrow = ({ className }: P) => (
   <svg viewBox="0 0 24 24" {...base} className={className}>
     <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+/* Ícones lineares discretos (etapas da avaliação, diferenciais e contato) */
+export const ChatIcon = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" {...base} className={className}>
+    <path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z" />
+    <path d="M9 11h6M9 14h4" />
+  </svg>
+);
+export const ClipboardIcon = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" {...base} className={className}>
+    <rect x="5" y="4" width="14" height="17" rx="2" />
+    <path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3" />
+  </svg>
+);
+export const PlanIcon = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" {...base} className={className}>
+    <path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 18l.9-5.4-3.9-3.8 5.4-.8z" />
+  </svg>
+);
+export const PinIcon = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" {...base} className={className}>
+    <path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z" />
+    <circle cx="12" cy="9.5" r="2.5" />
+  </svg>
+);
+export const ArrowLeft = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" {...base} className={className}>
+    <path d="M19 12H5M11 6l-6 6 6 6" />
   </svg>
 );
