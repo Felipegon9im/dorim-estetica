@@ -156,6 +156,10 @@ export const procedures = {
       image: "https://images.unsplash.com/photo-1773840356557-f8617677f2d9",
       alt: "Pernas femininas em fundo neutro",
       focus: "50% 40%",
+      // Vídeo gerado a partir da foto /assets/microvasinho.jfif (aproximação lenta na lupa, em loop de 8 s).
+      video: "/video/microvasos.mp4",
+      poster: "/video/microvasos-poster.jpg",
+      videoFocus: "55% 50%",
     },
   ] as Procedure[],
 };
