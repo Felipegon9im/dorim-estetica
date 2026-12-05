@@ -121,9 +121,6 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
             <h1 id="pd-title" className="pd-title">{p.name}</h1>
             <p className="pd-lead">{p.desc}</p>
             <div className="pd-hero-actions">
-              <a className="btn btn-champagne btn-lg" href={waLink(p.msg)} target="_blank" rel="noopener">
-                <WhatsIcon /> {procedures.cta}
-              </a>
               <Link className="pd-back" href="/#procedimentos"><ArrowLeft /> Todos os procedimentos</Link>
             </div>
           </div>

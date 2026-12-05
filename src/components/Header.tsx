@@ -1,8 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { site, nav, defaultMsg } from "@/content/site";
-import { waLink } from "@/lib/wa";
-import { WhatsIcon } from "./Icons";
+import { site, nav } from "@/content/site";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -38,14 +36,7 @@ export default function Header() {
           {nav.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>
           ))}
-          <a className="btn btn-gold hdr-menu-cta" href={waLink(defaultMsg)} target="_blank" rel="noopener">
-            <WhatsIcon /> Agendar pelo WhatsApp
-          </a>
         </nav>
-
-        <a className="btn btn-gold btn-sm hdr-cta" href={waLink(defaultMsg)} target="_blank" rel="noopener">
-          Agendar
-        </a>
 
         <button
           className="hdr-toggle"

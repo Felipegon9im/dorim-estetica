@@ -3,8 +3,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { site, hero, procedures } from "@/content/site";
-import { waLink } from "@/lib/wa";
-import { WhatsIcon, Arrow } from "./Icons";
+import { Arrow } from "./Icons";
 
 const slides = procedures.items;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -119,20 +118,11 @@ export default function HeroCarousel() {
                 {s.name}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-                <a
-                  href={waLink(s.msg)}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex min-h-[52px] items-center gap-3 rounded-[2px] bg-champagne px-6 font-body text-xs font-medium tracking-[0.16em] text-ink uppercase no-underline shadow-[0_14px_30px_-16px_rgba(0,0,0,.6)] transition-[background-color,transform] duration-500 ease-brand hover:-translate-y-0.5 hover:bg-offwhite"
-                >
-                  <WhatsIcon className="size-[18px]" />
-                  {procedures.cta}
-                </a>
                 <Link
                   href={`/procedimentos/${s.slug}`}
-                  className="group inline-flex min-h-11 items-center gap-3 font-body text-xs font-medium tracking-[0.16em] text-offwhite uppercase no-underline"
+                  className="group inline-flex min-h-[52px] items-center gap-3 rounded-[2px] bg-champagne px-6 font-body text-xs font-medium tracking-[0.16em] text-ink uppercase no-underline shadow-[0_14px_30px_-16px_rgba(0,0,0,.6)] transition-[background-color,transform] duration-500 ease-brand hover:-translate-y-0.5 hover:bg-offwhite"
                 >
-                  <span className="border-b border-offwhite/40 pb-1 transition-colors group-hover:border-champagne group-hover:text-champagne">Conhecer o procedimento</span>
+                  Conhecer o procedimento
                   <Arrow className="size-4 transition-transform duration-500 group-hover:translate-x-1" />
                 </Link>
               </div>

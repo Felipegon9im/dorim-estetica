@@ -40,10 +40,7 @@ export default function Home() {
             <div className="hero-side">
               <p className="hero-text rv" style={d(2)}>{hero.text}</p>
               <div className="hero-actions rv" style={d(3)}>
-                <a className="btn btn-gold btn-lg" href={waLink(defaultMsg)} target="_blank" rel="noopener">
-                  <WhatsIcon /> {hero.cta}
-                </a>
-                <a className="link-arrow" href="#procedimentos">
+                <a className="btn btn-gold btn-lg" href="#procedimentos">
                   Ver procedimentos <Arrow />
                 </a>
               </div>
@@ -89,16 +86,6 @@ export default function Home() {
                       <Link className="proc-cta" href={`/procedimentos/${p.slug}`} aria-label={`Conhecer ${p.name}`}>
                         Conhecer procedimento <Arrow />
                       </Link>
-                      <a
-                        className="proc-wa"
-                        href={waLink(p.msg)}
-                        target="_blank"
-                        rel="noopener"
-                        aria-label={`${procedures.cta} sobre ${p.name} pelo WhatsApp`}
-                        title={procedures.cta}
-                      >
-                        <WhatsIcon />
-                      </a>
                     </div>
                   </div>
                 </li>
@@ -173,12 +160,6 @@ export default function Home() {
                 );
               })}
             </ol>
-
-            <div className="steps-cta rv">
-              <a className="btn btn-gold btn-lg" href={waLink(defaultMsg)} target="_blank" rel="noopener">
-                <WhatsIcon /> {hero.cta}
-              </a>
-            </div>
           </div>
         </section>
 
