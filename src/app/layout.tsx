@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { site, mapsLink } from "@/content/site";
 import { instaLink } from "@/lib/wa";
+import BgVideo from "@/components/BgVideo";
 import "./globals.css";
 
 // Fontes hospedadas no próprio site (mais rápido e sem chamadas ao Google — bom para LGPD).
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" suppressHydrationWarning className={`${playfair.variable} ${inter.variable}`}>
       <body>
+        <BgVideo />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
       </body>

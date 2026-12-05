@@ -60,7 +60,7 @@ export const hero = {
   text: "Procedimentos faciais e corporais com avaliação individual e atenção às suas características naturais.",
   cta: "Agendar pelo WhatsApp",
   /** A galeria do topo usa as fotos dos procedimentos (procedures.items[].image), trocando a cada 4 s. */
-  slideMs: 4000,
+  slideMs: 3000,
   /** Mude para false quando todas as fotos forem reais — remove a etiqueta "Imagens ilustrativas". */
   imagesArePlaceholder: true,
 };

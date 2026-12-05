@@ -11,7 +11,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * Galeria do topo (logo abaixo do menu), em Tailwind CSS.
  * Estrutura baseada no template "Carousel / Slider" do Flowbite (MIT): slides em fade,
  * setas e indicadores agrupados no canto — adaptada às cores e fontes da marca.
- * Troca automática a cada hero.slideMs; pausa com mouse em cima, foco do teclado, aba oculta,
+ * Troca automática a cada hero.slideMs; pausa com foco do teclado, aba oculta
  * e "reduzir movimento" do sistema. Aceita deslizar o dedo no celular e as setas do teclado.
  */
 export default function HeroCarousel() {
@@ -48,9 +48,7 @@ export default function HeroCarousel() {
       className="relative bg-offwhite pt-[var(--hdr)]"
       aria-roledescription="carrossel"
       aria-label="Procedimentos realizados"
-      onMouseEnter={() => setHold(true)}
-      onMouseLeave={() => setHold(false)}
-      onFocus={() => setHold(true)}
+      onFocus={(e) => { if (e.target.matches(":focus-visible")) setHold(true); }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setHold(false); }}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") go(i - 1);
@@ -76,7 +74,7 @@ export default function HeroCarousel() {
             aria-roledescription="slide"
             aria-label={`${n + 1} de ${slides.length}: ${sl.name}`}
             aria-hidden={n !== i}
-            className={`absolute inset-0 transition-[opacity,visibility] duration-[1400ms] ease-brand ${
+            className={`absolute inset-0 transition-[opacity,visibility] duration-[900ms] ease-brand ${
               n === i ? "visible z-10 opacity-100" : "invisible z-0 opacity-0"
             }`}
           >
