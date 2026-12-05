@@ -59,3 +59,19 @@ export const ArrowLeft = ({ className }: P) => (
     <path d="M19 12H5M11 6l-6 6 6 6" />
   </svg>
 );
+/* Ícones do rodapé (traço fino, estilo Lucide) */
+export const NavIcon = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" {...base} className={className}>
+    <path d="M3 11l18-8-8 18-2-8-8-2z" />
+  </svg>
+);
+export const ArrowUp = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" {...base} className={className}>
+    <path d="M12 19V5M6 11l6-6 6 6" />
+  </svg>
+);
+export const ExternalIcon = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" {...base} className={className}>
+    <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+  </svg>
+);

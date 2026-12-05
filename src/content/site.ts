@@ -32,6 +32,8 @@ export const addressLine = `${site.address.street} · ${site.address.complement}
 const fullAddress = `${site.address.street}, ${site.address.district}, ${site.city} - ${site.state}`;
 const q = encodeURIComponent(fullAddress);
 export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${q}`;
+/** Mapa incorporado no rodapé (não precisa de chave de API). */
+export const mapsEmbed = `https://www.google.com/maps?q=${q}&z=16&output=embed`;
 
 /** Botões "Como chegar" (ícones oficiais via Simple Icons). */
 export const routes = [
@@ -45,6 +47,19 @@ export const routes = [
 ] as const;
 
 export const defaultMsg = "Olá, Dra. Doriam! Gostaria de agendar uma avaliação.";
+
+/**
+ * Pré-atendimento do botão flutuante do WhatsApp.
+ * A pessoa escolhe procedimento, dia e período; o site monta a mensagem e abre o WhatsApp.
+ * Nada é salvo no site e nenhum horário é reservado automaticamente: a Dra. confirma pelo WhatsApp.
+ * PROVISÓRIO: confirmar com a Dra. os dias da semana e os períodos de atendimento.
+ */
+export const booking = {
+  greeting: "Olá! Posso dar início ao seu atendimento?",
+  weekdays: [1, 2, 3, 4, 5], // 0 = domingo … 6 = sábado
+  periods: ["Manhã", "Tarde"],
+  daysAhead: 14, // quantos dias à frente aparecem na agenda
+};
 
 /** Links com "/" na frente funcionam na página inicial e nas páginas de cada procedimento. */
 export const nav = [

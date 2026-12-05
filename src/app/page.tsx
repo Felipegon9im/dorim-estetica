@@ -102,6 +102,7 @@ export default function Home() {
 
         {/* ───────── SOBRE MIM ───────── */}
         <section className="band about" id="sobre" aria-labelledby="about-title">
+          <SectionVideo className="about-bg" src="/video/cuidado-bg.mp4" poster="/video/cuidado-bg-poster.jpg" />
           <div className="about-grid wrap">
             <figure className="about-media rv">
               <div className="about-frame">
