@@ -10,7 +10,7 @@ import RouteLinks from "@/components/RouteLinks";
 import HeroCarousel from "@/components/HeroCarousel";
 import SectionVideo from "@/components/SectionVideo";
 import ProcVideo from "@/components/ProcVideo";
-import { WhatsIcon, Insta, Arrow, ChatIcon, ClipboardIcon, PlanIcon, PinIcon } from "@/components/Icons";
+import { WhatsIcon, Insta, PlusIcon, ChatIcon, ClipboardIcon, PlanIcon, PinIcon } from "@/components/Icons";
 
 const d = (i: number) => ({ "--d": `${i * 90}ms` }) as React.CSSProperties;
 const stepIcons = [ChatIcon, ClipboardIcon, PlanIcon];
@@ -79,16 +79,18 @@ export default function Home() {
               {procedures.items.map((p, i) => (
                 <li key={p.slug} className={`proc rv${p.video ? " proc-has-video" : ""}`} style={d(i % 3)}>
                   {p.video && <ProcVideo src={p.video} poster={p.poster} focus={p.videoFocus} />}
-                  <div className="proc-top">
-                    <span className="proc-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="proc-cat">{p.cat}</span>
-                  </div>
+                  {/* tudo no rodapé do card: número/categoria, nome, descrição e "saber mais" */}
                   <div className="proc-body">
+                    <div className="proc-meta">
+                      <span className="proc-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="proc-cat">{p.cat}</span>
+                    </div>
                     <h3 className="proc-name">{p.name}</h3>
                     <p className="proc-desc">{p.desc}</p>
                     <div className="proc-foot">
-                      <Link className="proc-cta" href={`/procedimentos/${p.slug}`} aria-label={`Conhecer ${p.name}`}>
-                        Conhecer procedimento <Arrow />
+                      <Link className="proc-cta" href={`/procedimentos/${p.slug}`} aria-label={`Saber mais sobre ${p.name}`}>
+                        Saber mais
+                        <span className="proc-plus" aria-hidden="true"><PlusIcon /></span>
                       </Link>
                     </div>
                   </div>

@@ -45,7 +45,7 @@ export default function HeroCarousel() {
   return (
     <section
       id="inicio"
-      className="relative bg-offwhite pt-[var(--hdr)]"
+      className="relative z-[1] bg-offwhite pt-[var(--hdr)]"
       aria-roledescription="carrossel"
       aria-label="Procedimentos realizados"
       onFocus={(e) => { if (e.target.matches(":focus-visible")) setHold(true); }}

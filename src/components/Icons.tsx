@@ -25,6 +25,11 @@ export const Arrow = ({ className }: P) => (
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );
+export const PlusIcon = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" {...base} className={className}>
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
 /* Ícones lineares discretos (etapas da avaliação, diferenciais e contato) */
 export const ChatIcon = ({ className }: P) => (
   <svg viewBox="0 0 24 24" {...base} className={className}>

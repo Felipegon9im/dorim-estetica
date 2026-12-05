@@ -266,23 +266,29 @@ figure { margin: 0; }
 .proc:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -36px rgba(48, 40, 32, 0.55); }
 .proc:hover::before, .proc:focus-within::before { transform: scaleX(1); }
 
-.proc-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .proc-num { font: italic 400 18px/1 var(--serif); color: var(--gold); }
 .proc-cat {
   font: 500 10.5px/1 var(--sans); letter-spacing: 0.24em; text-transform: uppercase; color: var(--soft);
   padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px;
 }
 .proc-body { margin-top: auto; padding-top: 48px; }
+.proc-meta { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
 .proc-name { font-size: clamp(28px, 2.4vw, 34px); line-height: 1.1; margin-bottom: 14px; transition: color .4s var(--ease); }
 .proc-desc { color: var(--soft); font-size: 15.5px; line-height: 1.65; margin-bottom: 28px; max-width: 34ch; }
 
 .proc-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
 .proc-cta {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; white-space: nowrap;
+  display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; white-space: nowrap;
   font: 500 11.5px var(--sans); letter-spacing: 0.13em; text-transform: uppercase; text-decoration: none; color: var(--gold);
 }
-.proc-cta svg { width: 16px; height: 16px; transition: transform .45s var(--ease); }
-.proc:hover .proc-cta svg { transform: translateX(6px); }
+.proc-plus {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  border: 1px solid currentColor; opacity: .85;
+  transition: transform .6s var(--ease), background-color .5s var(--ease), color .5s var(--ease), opacity .4s;
+}
+.proc-plus svg { width: 18px; height: 18px; }
+.proc:hover .proc-plus, .proc-cta:focus-visible .proc-plus { transform: rotate(90deg); opacity: 1; background: var(--gold); border-color: var(--gold); color: #fff; }
+.proc-has-video:hover .proc-plus, .proc-has-video .proc-cta:focus-visible .proc-plus { background: var(--champagne); border-color: var(--champagne); color: var(--ink); }
 .proc-cta::after { /* área de clique cobre o card inteiro */ content: ""; position: absolute; inset: 0; z-index: 1; }
 
 /* Cards com vídeo de fundo */
