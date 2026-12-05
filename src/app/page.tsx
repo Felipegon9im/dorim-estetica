@@ -8,6 +8,7 @@ import MobileBar from "@/components/MobileBar";
 import Reveal from "@/components/Reveal";
 import RouteLinks from "@/components/RouteLinks";
 import HeroCarousel from "@/components/HeroCarousel";
+import SectionVideo from "@/components/SectionVideo";
 import ProcVideo from "@/components/ProcVideo";
 import { WhatsIcon, Insta, Arrow, ChatIcon, ClipboardIcon, PlanIcon, PinIcon } from "@/components/Icons";
 
@@ -26,6 +27,7 @@ export default function Home() {
 
         {/* ───────── APRESENTAÇÃO ───────── */}
         <section className="hero" aria-labelledby="hero-title">
+          <SectionVideo className="hero-bg" src="/video/cuidado-bg.mp4" poster="/video/cuidado-bg-poster.jpg" />
           <span className="hero-seal" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/img/mark.png" alt="" width={72} height={72} />
@@ -36,15 +38,17 @@ export default function Home() {
               <h1 id="hero-title" className="hero-title rv" style={d(1)}>
                 Cuidado estético <em>feito para você.</em>
               </h1>
-            </div>
-            <div className="hero-side">
               <p className="hero-text rv" style={d(2)}>{hero.text}</p>
-              <div className="hero-actions rv" style={d(3)}>
-                <a className="btn btn-gold btn-lg" href="#procedimentos">
-                  Ver procedimentos <Arrow />
-                </a>
-              </div>
             </div>
+            <figure className="hero-media rv" style={d(2)}>
+              <Image
+                src="/img/cuidado-estetico-ponte.png"
+                alt="Silhueta de mulher envolta em tecido, com o rosto voltado para cima, diante do desenho da Ponte Hercílio Luz"
+                fill
+                sizes="(max-width: 900px) 78vw, 440px"
+                style={{ objectFit: "contain" }}
+              />
+            </figure>
           </div>
 
           <ul className="hero-highlights wrap" aria-label="Diferenciais">

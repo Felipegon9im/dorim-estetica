@@ -38,11 +38,6 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
-/* vídeo de fundo do site inteiro (as seções claras ficam transparentes para ele aparecer) */
-.bg-video {
-  position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%;
-  object-fit: cover; opacity: 0.5; pointer-events: none;
-}
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); margin: 0; line-height: 1.08; text-wrap: balance; letter-spacing: -0.01em; }
 h2 { font-size: clamp(40px, 5.2vw, 68px); }
@@ -172,11 +167,27 @@ figure { margin: 0; }
 
 /* ---------- Apresentação (abaixo da galeria) ---------- */
 .hero { position: relative; padding: clamp(80px, 9vw, 136px) 0 clamp(72px, 8vw, 120px); }
-.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: end; gap: clamp(32px, 6vw, 96px); }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: clamp(32px, 6vw, 96px); }
+.hero-copy .hero-title { margin-bottom: clamp(24px, 2.6vw, 36px); }
+/* vídeo suave de fundo, só nesta seção (a 50% sobre o creme) */
+.hero-bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent); mask-image: linear-gradient(to bottom, #000 75%, transparent); }
+.hero-media { position: relative; margin: 0; justify-self: end; width: min(100%, 440px); aspect-ratio: 1792 / 2400; }
+/* desktop: a silhueta fica grande e "invade" a seção de procedimentos logo abaixo */
+@media (min-width: 901px) {
+  .hero { z-index: 2; }
+  .hero-grid { grid-template-columns: minmax(0, 0.62fr); }
+  .hero-media {
+    position: absolute; z-index: 1; pointer-events: none; /* recorte em PNG transparente */
+    top: clamp(16px, 2vw, 32px); bottom: -150px; width: auto;
+    right: calc(max(var(--gutter), (100% - 1240px) / 2 + var(--gutter)) - 9vw);
+  }
+  .hero-highlights, .hero-copy { position: relative; z-index: 2; }
+  .hero-highlights { padding-right: calc(var(--gutter) + 27%); }
+}
 .hero-title { font-size: clamp(44px, 5.8vw, 84px); line-height: 1.02; letter-spacing: -0.015em; }
 .hero-title em { display: block; color: var(--gold); }
 .hero-side { padding-bottom: 8px; }
-.hero-text { max-width: 30em; font-size: clamp(17px, 1.35vw, 20px); color: var(--soft); font-weight: 300; margin-bottom: 40px; }
+.hero-text { max-width: 30em; font-size: clamp(17px, 1.35vw, 20px); color: var(--soft); font-weight: 300; margin-bottom: 0; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
 
 /* selo DS na emenda entre a galeria e o texto */
@@ -212,6 +223,13 @@ figure { margin: 0; }
   .hl-num { grid-row: span 2; margin: 3px 0 0; }
   .hl-text { max-width: none; }
   .hero-grid { grid-template-columns: 1fr; align-items: start; }
+  /* celular/tablet: mesma ideia do desktop — a silhueta grande desce e invade a seção seguinte */
+  .hero { z-index: 2; --fig-h: min(150vw, 680px); --fig-out: 110px; padding-bottom: calc(var(--fig-h) - var(--fig-out) + 8px); }
+  .hero-copy, .hero-highlights { position: relative; z-index: 2; }
+  .hero-media {
+    position: absolute; z-index: 1; pointer-events: none; margin: 0;
+    bottom: calc(-1 * var(--fig-out)); right: -6vw; height: var(--fig-h); width: auto;
+  }
   .hero-seal { width: 84px; height: 84px; left: auto; right: var(--gutter); transform: translateY(-50%); }
   .hero-seal img { width: 58px; height: 58px; }
 }
@@ -223,7 +241,7 @@ figure { margin: 0; }
 
 /* ---------- Bandas ---------- */
 .band { padding: clamp(88px, 11vw, 160px) 0; }
-.band-beige { background: rgba(243, 232, 211, 0.55); }
+.band-beige { background: var(--beige); }
 
 .sec-head { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: clamp(48px, 6vw, 80px); }
 .sec-head-split { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; }
@@ -412,7 +430,7 @@ figure { margin: 0; }
 .route:hover { background: rgba(251, 248, 240, 0.08); border-color: var(--champagne); transform: translateY(-2px); }
 
 /* ---------- Footer ---------- */
-.foot { background: transparent; border-top: 1px solid var(--line-soft); }
+.foot { background: var(--offwhite); border-top: 1px solid var(--line-soft); }
 .foot-grid {
   display: grid; grid-template-columns: 1.3fr 0.8fr 1.1fr 1.3fr; gap: 40px clamp(24px, 4vw, 64px);
   padding-block: clamp(56px, 7vw, 88px) clamp(40px, 5vw, 56px);

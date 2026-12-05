@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { site, hero, procedures } from "@/content/site";
+import { hero, procedures } from "@/content/site";
 import { Arrow } from "./Icons";
 
 const slides = procedures.items;
@@ -106,24 +106,22 @@ export default function HeroCarousel() {
         <div className="absolute inset-x-0 bottom-0 z-20">
           <div className="mx-auto flex max-w-[1240px] flex-col gap-9 px-[var(--gutter)] pb-16 md:flex-row md:items-end md:justify-between md:pb-14">
             <div className="max-w-2xl text-offwhite" aria-live={running ? "off" : "polite"}>
-              <p className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-[10.5px] font-medium tracking-[0.26em] text-champagne uppercase md:text-[11px]">
-                <span>{site.name}</span>
-                <span aria-hidden="true" className="h-px w-5 bg-champagne/60" />
-                <span>Estética avançada em {site.city}</span>
+              {/* categoria · nome (leva à página do procedimento) · descrição curta */}
+              <p className="mb-4 flex items-center gap-3 font-body text-[10.5px] font-medium tracking-[0.26em] text-champagne uppercase md:text-[11px]">
+                <span aria-hidden="true" className="h-px w-6 bg-champagne/60" />
+                <span>{s.cat}</span>
               </p>
-              <p className="mb-2 font-body text-[11px] font-medium tracking-[0.24em] text-offwhite/70 uppercase">{s.cat}</p>
-              <p key={s.name} className="animate-rise font-display text-[40px] leading-[1.04] text-offwhite text-balance md:text-7xl">
-                {s.name}
+              <Link
+                key={s.name}
+                href={`/procedimentos/${s.slug}`}
+                className="group animate-rise inline-flex items-end gap-4 text-offwhite no-underline"
+              >
+                <span className="font-display text-[40px] leading-[1.04] text-balance md:text-7xl">{s.name}</span>
+                <Arrow className="mb-2 size-5 shrink-0 text-champagne transition-transform duration-500 group-hover:translate-x-1.5 md:mb-4 md:size-6" />
+              </Link>
+              <p key={`${s.name}-d`} className="animate-rise mt-4 max-w-[34em] font-body text-[15px] leading-relaxed font-light text-offwhite/80 md:text-base">
+                {s.desc}
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-                <Link
-                  href={`/procedimentos/${s.slug}`}
-                  className="group inline-flex min-h-[52px] items-center gap-3 rounded-[2px] bg-champagne px-6 font-body text-xs font-medium tracking-[0.16em] text-ink uppercase no-underline shadow-[0_14px_30px_-16px_rgba(0,0,0,.6)] transition-[background-color,transform] duration-500 ease-brand hover:-translate-y-0.5 hover:bg-offwhite"
-                >
-                  Conhecer o procedimento
-                  <Arrow className="size-4 transition-transform duration-500 group-hover:translate-x-1" />
-                </Link>
-              </div>
             </div>
 
             {/* Controles: setas + contador + indicadores em barra (base Flowbite) */}
