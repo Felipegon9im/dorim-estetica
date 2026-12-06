@@ -3,14 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site, procedures, procedureDetail, steps, hero, type Procedure } from "@/content/site";
-import { waLink } from "@/lib/wa";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
 import Reveal from "@/components/Reveal";
 import ProcGallery, { type Media } from "@/components/ProcGallery";
 import ProcTabs, { type Tab } from "@/components/ProcTabs";
-import { WhatsIcon } from "@/components/Icons";
 
 /** Uma página estática por procedimento (/procedimentos/<slug>), gerada no build. */
 export const dynamicParams = false;
@@ -168,9 +166,6 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
               <p className="kicker">{p.cat}</p>
               <h1 id="pd-title" className="pd-title">{p.name}</h1>
               <p className="pd-lead">{p.desc}</p>
-              <a className="btn btn-gold" href={waLink(p.msg)} target="_blank" rel="noopener">
-                <WhatsIcon /> {procedureDetail.ctaButton}
-              </a>
             </div>
             <ProcGallery items={media} name={p.name} />
           </div>

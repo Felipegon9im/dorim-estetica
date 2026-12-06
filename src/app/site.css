@@ -311,7 +311,7 @@ figure { margin: 0; }
   content: ""; position: absolute; right: -22px; bottom: -22px; width: 58%; height: 52%;
   background: var(--champagne); z-index: -1;
 }
-.about-frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--beige); border-radius: 999px 999px 0 0; }
+.about-frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--beige); border-radius: 50% 50% 0 0 / 28% 28% 0 0; }
 .about-placeholder {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
   padding: 24px; text-align: center;
@@ -321,11 +321,11 @@ figure { margin: 0; }
 .about-placeholder span { font: 500 10.5px/1.5 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft); max-width: 22ch; }
 
 .about-frame { transition: clip-path 1.4s var(--ease); }
-.rv-on .about-media.rv .about-frame { clip-path: inset(18% 0 0 0 round 999px 999px 0 0); }
-.rv-on .about-media.rv.in .about-frame { clip-path: inset(0 0 0 0 round 999px 999px 0 0); }
+.rv-on .about-media.rv .about-frame { clip-path: inset(18% 0 0 0 round 50% 50% 0 0 / 28% 28% 0 0); }
+.rv-on .about-media.rv.in .about-frame { clip-path: inset(0 0 0 0 round 50% 50% 0 0 / 28% 28% 0 0); }
 .about-frame img { transition: transform 1.6s var(--ease); }
 .about-media:hover .about-frame img { transform: scale(1.03); }
-.about-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0 0 44px; }
+.about-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; }
 .about-facts div { padding: 18px 0; border-top: 1px solid var(--line); }
 .about-facts dt { font: 500 10.5px/1.4 var(--sans); letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
 .about-facts dd { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink); }
@@ -343,12 +343,6 @@ figure { margin: 0; }
   .about-media { width: min(86%, 400px); justify-self: center; }
   .about-copy { text-align: left; }
   .about-media::after { right: -14px; bottom: -14px; }
-}
-.about-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
-.about-handle { font-size: 15px; color: var(--soft); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; transition: color .3s; }
-.about-handle:hover { color: var(--gold); }
-@media (max-width: 480px) {
-  .about-actions .btn { width: 100%; }
 }
 
 /* ---------- Como funciona a avaliação ---------- */
@@ -388,7 +382,7 @@ figure { margin: 0; }
 
 .closing-card {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0; width: min(100%, 1040px);
-  margin-top: clamp(56px, 6vw, 80px); overflow: hidden;
+  margin-top: clamp(8px, 1.5vw, 24px); overflow: hidden;
   border: 1px solid rgba(232, 215, 181, 0.25); border-radius: 22px;
   background: rgba(36, 30, 24, 0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.55);
@@ -600,7 +594,7 @@ figure { margin: 0; }
 .pd-crumbs a:hover { color: var(--gold); }
 .pd-crumbs [aria-current] { color: var(--ink); }
 .pd-title { font-size: clamp(44px, 6vw, 84px); line-height: 1.02; margin-bottom: 22px; max-width: 13ch; }
-.pd-lead { max-width: 32em; font-size: clamp(17px, 1.5vw, 19px); font-weight: 300; color: var(--soft); margin-bottom: 36px; }
+.pd-lead { max-width: 32em; font-size: clamp(17px, 1.5vw, 19px); font-weight: 300; color: var(--soft); margin-bottom: 0; }
 
 .pg { display: grid; gap: 14px; width: min(100%, 440px); justify-self: end; }
 .pg-main {

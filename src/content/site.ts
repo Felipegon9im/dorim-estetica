@@ -256,7 +256,6 @@ export const procedureDetail = {
   resultsNote: "Nenhum resultado é prometido ou garantido. A indicação depende da avaliação individual.",
   ctaTitle: "Seu cuidado começa com uma boa avaliação.",
   ctaText: "Entre em contato para esclarecer suas dúvidas e saber mais sobre a avaliação individualizada.",
-  ctaButton: "Agendar pelo WhatsApp",
 };
 
 /** Seção "Como funciona a avaliação". */
@@ -279,18 +278,16 @@ export const about = {
     { label: "Atendimento", text: "Consultório na Agronômica, Florianópolis" },
   ],
   text: "Sou enfermeira, com pós-graduação em Estética Avançada. Na avaliação, conversamos sobre seus objetivos, seu histórico de saúde e os cuidados envolvidos para definir um plano individual.",
-  cta: "Acompanhe no Instagram",
-  /** Foto profissional da Dra. (original em /assets/Dra.png). photoFocus ajusta o enquadramento. */
-  photo: "/img/dra-doriam.png",
+  /** Foto profissional da Dra. (original em /assets/Dra.png; esta versão tem uma faixa extra no topo para o arco não cortar a cabeça). photoFocus ajusta o enquadramento. */
+  photo: "/img/dra-doriam-frame.jpg",
   photoAlt: "Dra. Doriam Silva, de blazer branco, preparando uma aplicação em seu consultório",
-  photoFocus: "40% 30%",
+  photoFocus: "50% 0%",
 };
 
 export const closing = {
   kicker: "Florianópolis, SC",
   title: "Vamos conversar?",
   text: "Fale comigo para tirar dúvidas e combinar sua avaliação.",
-  cta: "Agendar pelo WhatsApp",
   /** Fachada do Soma Tower, prédio do consultório (original em /assets/somatower.jpg). */
   image: "/img/soma-tower.jpg",
   imageFocus: "52% 35%",

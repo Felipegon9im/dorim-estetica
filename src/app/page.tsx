@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site, hero, highlights, procedures, steps, about, closing, defaultMsg, mapsEmbed } from "@/content/site";
-import { waLink, instaLink } from "@/lib/wa";
+import { site, hero, highlights, procedures, steps, about, closing, mapsEmbed } from "@/content/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
@@ -9,7 +8,7 @@ import Reveal from "@/components/Reveal";
 import RouteLinks from "@/components/RouteLinks";
 import HeroCarousel from "@/components/HeroCarousel";
 import SectionVideo from "@/components/SectionVideo";
-import { WhatsIcon, Insta, PlusIcon, ChatIcon, ClipboardIcon, PlanIcon, PinIcon } from "@/components/Icons";
+import { PlusIcon, ChatIcon, ClipboardIcon, PlanIcon, PinIcon } from "@/components/Icons";
 
 const d = (i: number) => ({ "--d": `${i * 90}ms` }) as React.CSSProperties;
 const stepIcons = [ChatIcon, ClipboardIcon, PlanIcon];
@@ -124,12 +123,6 @@ export default function Home() {
                   </div>
                 ))}
               </dl>
-              <div className="about-actions rv" style={d(4)}>
-                <a className="btn btn-line" href={instaLink} target="_blank" rel="noopener">
-                  <Insta /> {about.cta}
-                </a>
-                <a className="about-handle" href={instaLink} target="_blank" rel="noopener">@{site.instagram}</a>
-              </div>
             </div>
           </div>
         </section>
@@ -170,11 +163,8 @@ export default function Home() {
             <p className="kicker kicker-light rv">{closing.kicker}</p>
             <h2 id="closing-title" className="rv" style={d(1)}>{closing.title}</h2>
             <p className="closing-text rv" style={d(2)}>{closing.text}</p>
-            <a className="btn btn-champagne btn-lg rv" style={d(3)} href={waLink(defaultMsg)} target="_blank" rel="noopener">
-              <WhatsIcon /> {closing.cta}
-            </a>
 
-            <div className="closing-card rv" style={d(4)}>
+            <div className="closing-card rv" style={d(3)}>
               <address className="closing-info">
                 <div className="closing-addr">
                   <PinIcon className="closing-pin" />
