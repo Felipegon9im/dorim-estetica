@@ -1,41 +1,13 @@
 import Link from "next/link";
-import { site, nav, procedures, defaultMsg, addressLine, mapsLink, mapsEmbed, routes } from "@/content/site";
+import { site, nav, procedures, defaultMsg, mapsLink } from "@/content/site";
 import { waLink, instaLink } from "@/lib/wa";
-import { Insta, PinIcon, NavIcon, ArrowUp, ExternalIcon } from "./Icons";
+import { Insta, PinIcon, ArrowUp } from "./Icons";
 import WaLogo from "./WaLogo";
 
-/** Rodapé: mapa com o endereço, marca e redes, navegação, procedimentos, contato e informações legais. */
+/** Rodapé: marca e redes, navegação, procedimentos, contato e informações legais. */
 export default function Footer() {
-  const directions = routes.find((r) => r.id === "googlemaps")!.href;
   return (
     <footer className="foot">
-      {/* Mapa (Google Maps incorporado, carregado só quando chega perto da tela) */}
-      <div className="foot-map wrap">
-        <address className="foot-map-card">
-          <span className="foot-ico" aria-hidden="true"><PinIcon /></span>
-          <p className="foot-title">Onde estamos</p>
-          <p className="foot-map-addr">{site.address.street}</p>
-          <p className="foot-map-sub">{site.address.complement} · {site.address.district}<br />{site.city}, {site.state}</p>
-          <div className="foot-map-actions">
-            <a className="foot-pill foot-pill-solid" href={directions} target="_blank" rel="noopener">
-              <NavIcon /> Como chegar
-            </a>
-            <a className="foot-pill" href={mapsLink} target="_blank" rel="noopener">
-              <ExternalIcon /> Abrir no Maps
-            </a>
-          </div>
-        </address>
-        <div className="foot-map-frame">
-          <iframe
-            title={`Mapa: ${site.name}, ${addressLine}, ${site.city}`}
-            src={mapsEmbed}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
-        </div>
-      </div>
-
       <div className="foot-grid wrap">
         <div className="foot-brand">
           <Link className="brand" href="/#inicio" aria-label={`${site.name} — voltar ao início`}>
