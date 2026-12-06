@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site, hero, highlights, procedures, steps, about, closing, defaultMsg } from "@/content/site";
+import { site, hero, highlights, procedures, steps, about, closing, defaultMsg, mapsEmbed } from "@/content/site";
 import { waLink, instaLink } from "@/lib/wa";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -165,7 +165,7 @@ export default function Home() {
 
         {/* ───────── CHAMADA FINAL ───────── */}
         <section className="closing" id="contato" aria-labelledby="closing-title">
-          <Image src={closing.image} alt="" fill sizes="100vw" className="closing-bg" style={{ objectFit: "cover" }} />
+          <Image src={closing.image} alt="" fill sizes="100vw" className="closing-bg" style={{ objectFit: "cover", objectPosition: closing.imageFocus }} />
           <div className="closing-inner wrap">
             <p className="kicker kicker-light rv">{closing.kicker}</p>
             <h2 id="closing-title" className="rv" style={d(1)}>{closing.title}</h2>
@@ -174,21 +174,31 @@ export default function Home() {
               <WhatsIcon /> {closing.cta}
             </a>
 
-            <address className="closing-card rv" style={d(4)}>
-              <div className="closing-addr">
-                <PinIcon className="closing-pin" />
-                <div>
-                  <p className="closing-label">Endereço</p>
-                  <p className="addr-main">{site.address.street}</p>
-                  <p>{site.address.complement} · {site.address.district}</p>
-                  <p>{site.city}, {site.state}</p>
+            <div className="closing-card rv" style={d(4)}>
+              <address className="closing-info">
+                <div className="closing-addr">
+                  <PinIcon className="closing-pin" />
+                  <div>
+                    <p className="closing-label">Endereço</p>
+                    <p className="addr-main">{site.address.street}</p>
+                    <p>{site.address.complement} · {site.address.district}</p>
+                    <p>{site.city}, {site.state}</p>
+                  </div>
                 </div>
+                <div className="closing-routes">
+                  <p className="closing-label">Como chegar</p>
+                  <RouteLinks />
+                </div>
+              </address>
+              <div className="closing-map">
+                <iframe
+                  src={mapsEmbed}
+                  title={`Mapa: ${site.address.street}, ${site.city}`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
               </div>
-              <div className="closing-routes">
-                <p className="closing-label">Como chegar</p>
-                <RouteLinks />
-              </div>
-            </address>
+            </div>
           </div>
         </section>
       </main>

@@ -291,6 +291,7 @@ export const closing = {
   title: "Vamos conversar?",
   text: "Fale comigo para tirar dúvidas e combinar sua avaliação.",
   cta: "Agendar pelo WhatsApp",
-  /** PROVISÓRIO: textura ilustrativa (Unsplash, licença gratuita). */
-  image: "https://images.unsplash.com/photo-1772442364499-52f96e8fc4d4",
+  /** Fachada do Soma Tower, prédio do consultório (original em /assets/somatower.jpg). */
+  image: "/img/soma-tower.jpg",
+  imageFocus: "52% 35%",
 };
