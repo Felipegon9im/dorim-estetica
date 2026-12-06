@@ -2,10 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Há um package-lock.json vazio na pasta de cima; fixa a raiz neste projeto.
-  turbopack: {
-    root: __dirname,
-    rules: { "*.css": { loaders: ["@tailwindcss/turbopack"] } },
-  },
+  turbopack: { root: __dirname },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

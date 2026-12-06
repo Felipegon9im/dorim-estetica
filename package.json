@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "next lint"
   },
@@ -15,10 +15,11 @@
     "simple-icons": "^16.39.0"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
-    "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }
