@@ -9,7 +9,6 @@ import Reveal from "@/components/Reveal";
 import RouteLinks from "@/components/RouteLinks";
 import HeroCarousel from "@/components/HeroCarousel";
 import SectionVideo from "@/components/SectionVideo";
-import ProcVideo from "@/components/ProcVideo";
 import { WhatsIcon, Insta, PlusIcon, ChatIcon, ClipboardIcon, PlanIcon, PinIcon } from "@/components/Icons";
 
 const d = (i: number) => ({ "--d": `${i * 90}ms` }) as React.CSSProperties;
@@ -77,23 +76,17 @@ export default function Home() {
 
             <ol className="proc-grid">
               {procedures.items.map((p, i) => (
-                <li key={p.slug} className={`proc rv${p.video ? " proc-has-video" : ""}`} style={d(i % 3)}>
-                  {p.video && <ProcVideo src={p.video} poster={p.poster} focus={p.videoFocus} />}
-                  {/* tudo no rodapé do card: número/categoria, nome, descrição e "saber mais" */}
-                  <div className="proc-body">
-                    <div className="proc-meta">
-                      <span className="proc-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="proc-cat">{p.cat}</span>
-                    </div>
-                    <h3 className="proc-name">{p.name}</h3>
-                    <p className="proc-desc">{p.desc}</p>
-                    <div className="proc-foot">
-                      <Link className="proc-cta" href={`/procedimentos/${p.slug}`} aria-label={`Saber mais sobre ${p.name}`}>
-                        Saber mais
-                        <span className="proc-plus" aria-hidden="true"><PlusIcon /></span>
-                      </Link>
-                    </div>
+                <li key={p.slug} className="proc rv" style={d(i % 3)}>
+                  {/* card limpo: fotos, vídeos e detalhes ficam na página do procedimento */}
+                  <div className="proc-meta">
+                    <span className="proc-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="proc-cat">{p.cat}</span>
                   </div>
+                  <h3 className="proc-name">
+                    <Link className="proc-link" href={`/procedimentos/${p.slug}`}>{p.name}</Link>
+                  </h3>
+                  <p className="proc-desc">{p.desc}</p>
+                  <span className="proc-plus" aria-hidden="true"><PlusIcon /></span>
                 </li>
               ))}
             </ol>

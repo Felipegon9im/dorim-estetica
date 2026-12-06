@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { site, procedures, procedureDetail, steps, closing, hero, type Procedure } from "@/content/site";
+import { site, procedures, procedureDetail, steps, hero, type Procedure } from "@/content/site";
 import { waLink } from "@/lib/wa";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
 import Reveal from "@/components/Reveal";
-import ProcVideo from "@/components/ProcVideo";
-import { WhatsIcon, Arrow, ArrowLeft } from "@/components/Icons";
+import ProcGallery, { type Media } from "@/components/ProcGallery";
+import ProcTabs, { type Tab } from "@/components/ProcTabs";
+import { WhatsIcon } from "@/components/Icons";
 
 /** Uma página estática por procedimento (/procedimentos/<slug>), gerada no build. */
 export const dynamicParams = false;
@@ -53,7 +54,7 @@ function Block({ f }: { f: Field }) {
     ) : null;
   }
   return (
-    <div className="pd-block rv">
+    <div className="pd-block">
       <h3 className="pd-h3">{f.title}</h3>
       {f.text && <p>{f.text}</p>}
       {f.list?.length ? <ul className="pd-list">{f.list.map((li) => <li key={li}>{li}</li>)}</ul> : null}
@@ -94,9 +95,58 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
   ];
   const show = (fs: Field[]) => showPending || fs.some(filled);
   const careFilled = care.some(filled);
-  let n = 0;
-  const num = () => String(++n).padStart(2, "0");
   const rel = related(p);
+
+  // vídeo primeiro, depois a foto (marcada como ilustrativa quando vem de banco de imagens)
+  const media: Media[] = [
+    ...(p.video ? [{ type: "video" as const, src: p.video, poster: p.poster, focus: p.videoFocus, label: "Vídeo" }] : []),
+    { type: "image" as const, src: p.image, alt: p.alt, focus: p.focus, label: "Foto", illustrative: hero.imagesArePlaceholder && !p.image.startsWith("/") },
+  ];
+
+  const tabs: Tab[] = [
+    ...(show(understand) ? [{
+      id: "entenda", label: "Entenda",
+      content: <div className="pd-grid">{understand.map((f) => <Block key={f.title} f={f} />)}</div>,
+    }] : []),
+    ...(show(benefits) ? [{
+      id: "beneficios", label: "Benefícios estéticos",
+      content: (
+        <>
+          <div className="pd-grid">{benefits.map((f) => <Block key={f.title} f={f} />)}</div>
+          <p className="pd-note">{procedureDetail.resultsNote}</p>
+        </>
+      ),
+    }] : []),
+    {
+      id: "cuidados", label: "Cuidados",
+      content: (
+        <>
+          {(showPending || careFilled) && <div className="pd-grid">{care.map((f) => <Block key={f.title} f={f} />)}</div>}
+          {!careFilled && <p className="pd-note">{procedureDetail.careFallback}</p>}
+        </>
+      ),
+    },
+    {
+      id: "avaliacao", label: "Avaliação",
+      content: (
+        <div className="pd-eval">
+          <div className="pd-eval-text">
+            {procedureDetail.evaluation.map((t) => <p key={t}>{t}</p>)}
+            <p className="pd-eval-strong">A indicação deste procedimento depende sempre dessa avaliação.</p>
+          </div>
+          <ol className="pd-steps">
+            {steps.items.map((st) => (
+              <li key={st.n}>
+                <span className="pd-steps-n">{st.n}</span>
+                <h3 className="pd-h3">{st.title}</h3>
+                <p>{st.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ),
+    },
+  ];
 
   return (
     <>
@@ -104,130 +154,50 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
       <Header />
 
       <main id="conteudo" className="pd">
-        {/* 1 — HERO */}
+        {/* 1 — APRESENTAÇÃO: texto + galeria (vídeo e fotos) + um único botão de agendar */}
         <section className="pd-hero" aria-labelledby="pd-title">
-          <Image src={p.image} alt={p.alt} fill priority sizes="100vw" className="pd-hero-img" style={{ objectFit: "cover", objectPosition: p.focus ?? "50% 50%" }} />
-          {p.video && <ProcVideo src={p.video} poster={p.poster} focus={p.videoFocus} />}
-          {!p.video && <span className="proc-veil" aria-hidden="true" />}
-          <div className="pd-hero-inner wrap">
-            <nav className="pd-crumbs" aria-label="Você está em">
-              <ol>
-                <li><Link href="/">Início</Link></li>
-                <li><Link href="/#procedimentos">Procedimentos</Link></li>
-                <li aria-current="page">{p.name}</li>
-              </ol>
-            </nav>
-            <p className="kicker kicker-light">{p.cat}</p>
-            <h1 id="pd-title" className="pd-title">{p.name}</h1>
-            <p className="pd-lead">{p.desc}</p>
-            <div className="pd-hero-actions">
-              <Link className="pd-back" href="/#procedimentos"><ArrowLeft /> Todos os procedimentos</Link>
+          <div className="pd-hero-grid wrap">
+            <div className="pd-hero-copy">
+              <nav className="pd-crumbs" aria-label="Você está em">
+                <ol>
+                  <li><Link href="/">Início</Link></li>
+                  <li><Link href="/#procedimentos">Procedimentos</Link></li>
+                  <li aria-current="page">{p.name}</li>
+                </ol>
+              </nav>
+              <p className="kicker">{p.cat}</p>
+              <h1 id="pd-title" className="pd-title">{p.name}</h1>
+              <p className="pd-lead">{p.desc}</p>
+              <a className="btn btn-gold" href={waLink(p.msg)} target="_blank" rel="noopener">
+                <WhatsIcon /> {procedureDetail.ctaButton}
+              </a>
             </div>
-          </div>
-          {hero.imagesArePlaceholder && <span className="pd-tag">Imagem ilustrativa</span>}
-        </section>
-
-        {/* 2 — ENTENDA O PROCEDIMENTO */}
-        {show(understand) && (
-          <section className="band pd-sec-wrap" aria-labelledby="sec-entenda">
-            <div className="pd-split wrap">
-              <header className="pd-side">
-                <span className="pd-n" aria-hidden="true">{num()}</span>
-                <h2 id="sec-entenda" className="pd-h2 rv">Entenda o procedimento</h2>
-              </header>
-              <div className="pd-blocks">{understand.map((f) => <Block key={f.title} f={f} />)}</div>
-            </div>
-          </section>
-        )}
-
-        {/* 3 — IMPORTÂNCIA E BENEFÍCIOS */}
-        {show(benefits) && (
-          <section className="band band-beige pd-sec-wrap" aria-labelledby="sec-beneficios">
-            <div className="pd-split wrap">
-              <header className="pd-side">
-                <span className="pd-n" aria-hidden="true">{num()}</span>
-                <h2 id="sec-beneficios" className="pd-h2 rv">Importância e benefícios</h2>
-              </header>
-              <div className="pd-blocks">
-                {benefits.map((f) => <Block key={f.title} f={f} />)}
-                <p className="pd-note">{procedureDetail.resultsNote}</p>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* 4 — AVALIAÇÃO INDIVIDUALIZADA */}
-        <section className="band pd-sec-wrap pd-eval" aria-labelledby="sec-avaliacao">
-          <div className="pd-split wrap">
-            <header className="pd-side">
-              <span className="pd-n" aria-hidden="true">{num()}</span>
-              <h2 id="sec-avaliacao" className="pd-h2 rv">Avaliação individualizada</h2>
-            </header>
-            <div className="pd-blocks">
-              <div className="pd-eval-text rv">
-                {procedureDetail.evaluation.map((t) => <p key={t}>{t}</p>)}
-                <p className="pd-eval-strong">A indicação deste procedimento depende sempre dessa avaliação.</p>
-              </div>
-              <ol className="pd-steps">
-                {steps.items.map((st) => (
-                  <li key={st.n} className="rv">
-                    <span className="pd-steps-n">{st.n}</span>
-                    <h3 className="pd-h3">{st.title}</h3>
-                    <p>{st.text}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <ProcGallery items={media} name={p.name} />
           </div>
         </section>
 
-        {/* 5 — CUIDADOS E ORIENTAÇÕES */}
-        <section className="band band-beige pd-sec-wrap" aria-labelledby="sec-cuidados">
-          <div className="pd-split wrap">
-            <header className="pd-side">
-              <span className="pd-n" aria-hidden="true">{num()}</span>
-              <h2 id="sec-cuidados" className="pd-h2 rv">Cuidados e orientações</h2>
-            </header>
-            <div className="pd-blocks">
-              {(showPending || careFilled) && <div className="pd-care">{care.map((f) => <Block key={f.title} f={f} />)}</div>}
-              {!careFilled && <p className="pd-note">{procedureDetail.careFallback}</p>}
-            </div>
-          </div>
-        </section>
-
-        {/* 6 — CTA FINAL */}
-        <section className="closing pd-cta" aria-labelledby="pd-cta-title">
-          <Image src={closing.image} alt="" fill sizes="100vw" className="closing-bg" style={{ objectFit: "cover" }} />
-          <div className="closing-inner wrap">
-            <p className="kicker kicker-light rv">{p.name}</p>
-            <h2 id="pd-cta-title" className="pd-cta-title rv">{procedureDetail.ctaTitle}</h2>
-            <p className="closing-text rv">{procedureDetail.ctaText}</p>
-            <a className="btn btn-champagne btn-lg rv" href={waLink(p.msg)} target="_blank" rel="noopener">
-              <WhatsIcon /> {procedureDetail.ctaButton}
-            </a>
-          </div>
-        </section>
-
-        {/* Procedimentos relacionados */}
-        <section className="band pd-related" aria-labelledby="rel-title">
+        {/* 2 — DETALHES EM ABAS (menos rolagem) */}
+        <section className="band band-beige pd-details" aria-label={`Detalhes sobre ${p.name}`}>
           <div className="wrap">
-            <header className="sec-head sec-head-split">
-              <div>
-                <p className="kicker">Continue conhecendo</p>
-                <h2 id="rel-title">Procedimentos relacionados</h2>
-              </div>
-              <Link className="link-arrow" href="/#procedimentos"><ArrowLeft /> Voltar aos procedimentos</Link>
-            </header>
+            <ProcTabs tabs={tabs} />
+          </div>
+        </section>
+
+        {/* 3 — OUTROS PROCEDIMENTOS (o card inteiro é o link) */}
+        <section className="pd-related" aria-labelledby="rel-title">
+          <div className="wrap">
+            <h2 id="rel-title" className="pd-rel-title">Outros procedimentos</h2>
             <ul className="rel-grid">
               {rel.map((o) => (
-                <li key={o.slug} className="rv">
+                <li key={o.slug}>
                   <Link className="rel" href={`/procedimentos/${o.slug}`}>
                     <span className="rel-media">
-                      <Image src={relThumb(o)} alt={o.alt} fill sizes="(max-width: 760px) 100vw, 400px" style={{ objectFit: "cover", objectPosition: o.videoFocus ?? o.focus ?? "50% 50%" }} />
+                      <Image src={relThumb(o)} alt="" fill sizes="88px" style={{ objectFit: "cover", objectPosition: o.videoFocus ?? o.focus ?? "50% 50%" }} />
                     </span>
-                    <span className="rel-cat">{o.cat}</span>
-                    <h3 className="rel-name">{o.name}</h3>
-                    <span className="rel-more">Conhecer procedimento <Arrow /></span>
+                    <span className="rel-txt">
+                      <span className="rel-cat">{o.cat}</span>
+                      <span className="rel-name">{o.name}</span>
+                    </span>
                   </Link>
                 </li>
               ))}
