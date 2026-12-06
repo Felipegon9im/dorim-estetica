@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { site, procedures, booking } from "@/content/site";
 import { waLink } from "@/lib/wa";
-import WaLogo from "./WaLogo";
+import { WhatsIcon } from "./Icons";
 
 type Step = "name" | "proc" | "day" | "period" | "note" | "done";
 const OTHER = "Ainda não sei, quero uma avaliação";
@@ -24,12 +24,11 @@ const dm = (d: Date) => d.toLocaleDateString("pt-BR", { day: "2-digit", month: "
 const full = (d: Date) => d.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long" });
 
 /**
- * Botão flutuante do WhatsApp com pré-atendimento:
- * balão de boas-vindas → nome → procedimento → dia → período → observação → mensagem pronta no WhatsApp.
+ * Botão flutuante do WhatsApp (nas cores da marca, sempre com o convite visível) com pré-atendimento:
+ * nome → procedimento → dia → período → observação → mensagem pronta no WhatsApp.
  */
 export default function MobileBar() {
   const [open, setOpen] = useState(false);
-  const [bubble, setBubble] = useState(false);
   const [step, setStep] = useState<Step>("name");
   const [name, setName] = useState("");
   const [proc, setProc] = useState("");
@@ -41,12 +40,11 @@ export default function MobileBar() {
   const fab = useRef<HTMLButtonElement>(null);
   const end = useRef<HTMLDivElement>(null);
 
-  // balão "Olá! Posso dar início…" aparece uma vez por visita
+  // celular/tablet: painel em tela cheia, sem rolar a página por trás
   useEffect(() => {
-    if (sessionStorage.getItem("wa-bubble")) return;
-    const t = setTimeout(() => setBubble(true), 3500);
-    return () => clearTimeout(t);
-  }, []);
+    document.documentElement.classList.toggle("wa-lock", open);
+    return () => document.documentElement.classList.remove("wa-lock");
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -62,8 +60,6 @@ export default function MobileBar() {
   }, [step, open]);
 
   function start() {
-    setBubble(false);
-    sessionStorage.setItem("wa-bubble", "1");
     setOpen(true);
   }
   function close() {
@@ -96,13 +92,10 @@ export default function MobileBar() {
               <p id="wa-title" className="wa-name">{site.name}</p>
               <p className="wa-sub">Pré-atendimento · resposta pelo WhatsApp</p>
             </div>
-            <button type="button" className="wa-x" onClick={close} aria-label="Fechar pré-atendimento">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-            </button>
           </header>
 
           <div className="wa-body" aria-live="polite">
-            <p className="wa-msg">{booking.greeting.replace("?", ".")} Para começar, qual é o seu nome?</p>
+            <p className="wa-msg">Olá! Vamos iniciar seu agendamento. Para começar, qual é o seu nome?</p>
             {step !== "name" && <p className="wa-msg wa-me">{nice}</p>}
 
             {step === "name" && (
@@ -159,7 +152,7 @@ export default function MobileBar() {
               <>
                 <p className="wa-msg">Perfeito, {first}! Sua mensagem está pronta. A Dra. confirma a disponibilidade pelo WhatsApp.</p>
                 <a data-focus className="wa-go" href={waLink(message)} target="_blank" rel="noopener" onClick={() => setTimeout(close, 300)}>
-                  <WaLogo size={22} /> Enviar pelo WhatsApp
+                  <WhatsIcon /> Enviar pelo WhatsApp
                 </a>
                 <button type="button" className="wa-restart" onClick={restart}>Recomeçar</button>
               </>
@@ -170,24 +163,22 @@ export default function MobileBar() {
         </div>
       )}
 
-      {bubble && !open && (
-        <div className="wa-bubble">
-          <button type="button" className="wa-bubble-txt" onClick={start}>{booking.greeting}</button>
-          <button type="button" className="wa-bubble-x" aria-label="Fechar mensagem" onClick={() => { setBubble(false); sessionStorage.setItem("wa-bubble", "1"); }}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-          </button>
-        </div>
-      )}
-
       <button
         ref={fab}
         type="button"
         className="wa-float"
         onClick={() => (open ? close() : start())}
         aria-expanded={open}
-        aria-label={open ? "Fechar pré-atendimento" : "Iniciar atendimento pelo WhatsApp"}
       >
-        <WaLogo size={58} />
+        <span className="wa-float-ico" aria-hidden="true">
+          {open
+            ? <svg viewBox="0 0 24 24" className="wa-chev"><path d="M6 9l6 6 6-6" /></svg>
+            : <WhatsIcon />}
+        </span>
+        <span className="wa-float-txt">
+          <small>{open ? "Pré-atendimento" : "WhatsApp"}</small>
+          {open ? "Minimizar" : booking.greeting}
+        </span>
       </button>
     </div>
   );

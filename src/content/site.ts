@@ -55,7 +55,7 @@ export const defaultMsg = "Olá, Dra. Doriam! Gostaria de agendar uma avaliaçã
  * PROVISÓRIO: confirmar com a Dra. os dias da semana e os períodos de atendimento.
  */
 export const booking = {
-  greeting: "Olá! Posso dar início ao seu atendimento?",
+  greeting: "Olá! Posso iniciar seu agendamento?",
   weekdays: [1, 2, 3, 4, 5], // 0 = domingo … 6 = sábado
   periods: ["Manhã", "Tarde"],
   daysAhead: 14, // quantos dias à frente aparecem na agenda
