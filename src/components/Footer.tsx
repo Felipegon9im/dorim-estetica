@@ -78,7 +78,7 @@ export default function Footer() {
       </div>
 
       <div className="foot-legal wrap">
-        <p>© {new Date().getFullYear()} {site.name} · {site.role} · {site.coren}</p>
+        <p>© {new Date().getFullYear()} {site.name} · {site.role}</p>
         <p>Todo procedimento é indicado após avaliação individual. Imagens ilustrativas.</p>
         <a className="foot-top" href="#inicio" aria-label="Voltar ao topo"><ArrowUp /></a>
       </div>

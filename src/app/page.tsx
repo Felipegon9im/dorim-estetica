@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
 import Reveal from "@/components/Reveal";
 import RouteLinks from "@/components/RouteLinks";
+import HeroCarousel from "@/components/HeroCarousel";
 import SectionVideo from "@/components/SectionVideo";
 import { PlusIcon, ChatIcon, ClipboardIcon, PlanIcon, PinIcon } from "@/components/Icons";
 
@@ -19,9 +20,16 @@ export default function Home() {
       <Header />
 
       <main id="conteudo">
+        {/* ───────── GALERIA (logo abaixo do menu) ───────── */}
+        <HeroCarousel />
+
         {/* ───────── APRESENTAÇÃO ───────── */}
         <section className="hero" aria-labelledby="hero-title">
           <SectionVideo className="hero-bg" src="/video/cuidado-bg.mp4" poster="/video/cuidado-bg-poster.jpg" />
+          <span className="hero-seal" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/mark.png" alt="" width={72} height={72} />
+          </span>
           <div className="hero-grid wrap">
             <div className="hero-copy">
               <p className="kicker rv" style={d(0)}>{hero.kicker}</p>
@@ -29,14 +37,6 @@ export default function Home() {
                 Cuidado estético <em>feito para você.</em>
               </h1>
               <p className="hero-text rv" style={d(2)}>{hero.text}</p>
-              {/* quem atende, já na abertura (com o registro profissional) */}
-              <a className="hero-by rv" style={d(3)} href="#sobre">
-                <Image src={about.avatar} alt="" width={56} height={56} className="hero-by-img" />
-                <span>
-                  <b>{site.name}</b>
-                  <small>{site.role} · {site.coren}</small>
-                </span>
-              </a>
             </div>
             <figure className="hero-media rv" style={d(2)}>
               <Image
@@ -61,12 +61,7 @@ export default function Home() {
         </section>
 
         {/* ───────── PROCEDIMENTOS ───────── */}
-        <section className="band band-beige seal-host" id="procedimentos" aria-labelledby="proc-title">
-          {/* selo DS na emenda entre a abertura e os procedimentos */}
-          <span className="hero-seal" aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/mark.png" alt="" width={72} height={72} />
-          </span>
+        <section className="band band-beige" id="procedimentos" aria-labelledby="proc-title">
           <div className="wrap">
             <header className="sec-head sec-head-split">
               <div>
