@@ -19,6 +19,9 @@ export const site = {
    */
   whatsapp: "",
   instagram: "dr.doriam_silva_",
+  email: "dra.doriam26@gmail.com",
+  /** PREENCHER: número de inscrição no COREN (ex.: "COREN-SC 123456"). Aparece na abertura, no "Sobre mim" e no rodapé. */
+  coren: "COREN-SC (número)",
   address: {
     street: "R. Dr. Carlos Corrêa, 141",
     complement: "Sala 802",
@@ -74,21 +77,19 @@ export const hero = {
   title: "Cuidado estético feito para você.",
   text: "Procedimentos faciais e corporais com avaliação individual e atenção às suas características naturais.",
   cta: "Agendar pelo WhatsApp",
-  /** A galeria do topo usa as fotos dos procedimentos (procedures.items[].image), trocando a cada 4 s. */
-  slideMs: 3000,
-  /** Mude para false quando todas as fotos forem reais — remove a etiqueta "Imagens ilustrativas". */
+  /** Mude para false quando todas as fotos dos procedimentos forem reais — remove a etiqueta "Imagens ilustrativas". */
   imagesArePlaceholder: true,
 };
 
-/** Três diferenciais da seção de apresentação — só informações já confirmadas no projeto. */
+/** Três diferenciais da seção de apresentação — só informações já confirmadas no projeto (sem repetir o "Sobre mim"). */
 export const highlights = [
-  { label: "Formação", text: "Enfermeira com pós-graduação em Estética Avançada" },
+  { label: "Abordagem", text: "Plano individual, com atenção às suas características naturais" },
   { label: "Atendimento", text: "Avaliação individual antes de qualquer procedimento" },
   { label: "Consultório", text: "Agronômica, Florianópolis" },
 ];
 
 /**
- * image/alt/focus alimentam o carrossel do topo.
+ * image/alt/focus alimentam a galeria de cada página de procedimento.
  * PROVISÓRIO: fotos ilustrativas do Unsplash (licença gratuita) — não são pacientes da Dra. Doriam.
  * Para usar fotos reais (com autorização de imagem por escrito), salve em /public/img/procedimentos/
  * e troque por "/img/procedimentos/botox.jpg". focus ajusta o enquadramento (ex.: "50% 30%").
@@ -275,9 +276,11 @@ export const about = {
   /** Só informações já confirmadas pela cliente (não acrescentar títulos sem confirmação). */
   facts: [
     { label: "Formação", text: "Enfermagem · Pós-graduação em Estética Avançada" },
-    { label: "Atendimento", text: "Consultório na Agronômica, Florianópolis" },
+    { label: "Registro profissional", text: site.coren },
   ],
-  text: "Sou enfermeira, com pós-graduação em Estética Avançada. Na avaliação, conversamos sobre seus objetivos, seu histórico de saúde e os cuidados envolvidos para definir um plano individual.",
+  text: "Sou enfermeira, com pós-graduação em Estética Avançada. Meu trabalho começa sempre por uma avaliação individual, para que cada indicação respeite o seu objetivo e as suas características naturais.",
+  /** Retrato pequeno usado na abertura (recorte de /assets/Dra.png). */
+  avatar: "/img/dra-doriam-avatar.jpg",
   /** Foto profissional da Dra. (original em /assets/Dra.png; esta versão tem uma faixa extra no topo para o arco não cortar a cabeça). photoFocus ajusta o enquadramento. */
   photo: "/img/dra-doriam-frame.jpg",
   photoAlt: "Dra. Doriam Silva, de blazer branco, preparando uma aplicação em seu consultório",

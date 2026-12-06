@@ -57,6 +57,7 @@ const jsonLd = {
   url: site.url,
   image: `${site.url}/img/poster.jpg`,
   ...(site.whatsapp ? { telephone: `+${site.whatsapp}` } : {}),
+  email: site.email,
   sameAs: [instaLink],
   areaServed: `${site.city}, ${site.state}`,
   hasMap: mapsLink,

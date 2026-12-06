@@ -48,6 +48,12 @@ export const PlanIcon = ({ className }: P) => (
     <path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 18l.9-5.4-3.9-3.8 5.4-.8z" />
   </svg>
 );
+export const MailIcon = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" {...base} className={className}>
+    <rect x="3" y="5" width="18" height="14" rx="2.5" />
+    <path d="M4 7.5l8 5.5 8-5.5" />
+  </svg>
+);
 export const PinIcon = ({ className }: P) => (
   <svg viewBox="0 0 24 24" {...base} className={className}>
     <path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z" />

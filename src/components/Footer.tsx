@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { site, nav, procedures, defaultMsg, mapsLink } from "@/content/site";
 import { waLink, instaLink } from "@/lib/wa";
-import { Insta, PinIcon, ArrowUp } from "./Icons";
+import { Insta, PinIcon, ArrowUp, MailIcon } from "./Icons";
 import WaLogo from "./WaLogo";
 
 /** Rodapé: marca e redes, navegação, procedimentos, contato e informações legais. */
@@ -62,6 +62,12 @@ export default function Footer() {
               </a>
             </li>
             <li>
+              <a href={`mailto:${site.email}`}>
+                <span className="foot-ico" aria-hidden="true"><MailIcon /></span>
+                <span><b>E-mail</b><small>{site.email}</small></span>
+              </a>
+            </li>
+            <li>
               <a href={mapsLink} target="_blank" rel="noopener">
                 <span className="foot-ico" aria-hidden="true"><PinIcon /></span>
                 <span><b>{site.address.district}</b><small>{site.city}, {site.state}</small></span>
@@ -72,7 +78,7 @@ export default function Footer() {
       </div>
 
       <div className="foot-legal wrap">
-        <p>© {new Date().getFullYear()} {site.name} · {site.role}</p>
+        <p>© {new Date().getFullYear()} {site.name} · {site.role} · {site.coren}</p>
         <p>Todo procedimento é indicado após avaliação individual. Imagens ilustrativas.</p>
         <a className="foot-top" href="#inicio" aria-label="Voltar ao topo"><ArrowUp /></a>
       </div>
