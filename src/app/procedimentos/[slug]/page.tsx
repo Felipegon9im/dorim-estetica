@@ -99,6 +99,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
   const media: Media[] = [
     ...(p.video ? [{ type: "video" as const, src: p.video, poster: p.poster, focus: p.videoFocus, label: "Vídeo" }] : []),
     { type: "image" as const, src: p.image, alt: p.alt, focus: p.focus, label: "Foto", illustrative: hero.imagesArePlaceholder && !p.image.startsWith("/") },
+    ...(p.extraImages ?? []).map((m, n) => ({ type: "image" as const, src: m.src, alt: m.alt, focus: m.focus, label: `Foto ${n + 2}` })),
   ];
 
   const tabs: Tab[] = [

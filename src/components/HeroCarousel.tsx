@@ -79,14 +79,14 @@ export default function HeroCarousel() {
             }`}
           >
             <Image
-              src={sl.image}
+              src={sl.heroImage ?? sl.image}
               alt={sl.alt}
               fill
               priority={n === 0}
               sizes="100vw"
               draggable={false}
               className={`object-cover sepia-[.12] saturate-[.92] ${n === i ? "animate-kenburns" : "scale-[1.02]"}`}
-              style={{ objectPosition: sl.focus ?? "50% 50%" }}
+              style={{ objectPosition: sl.heroFocus ?? sl.focus ?? "50% 50%" }}
             />
           </div>
         ))}

@@ -129,6 +129,11 @@ export type Procedure = {
   poster?: string;
   /** Enquadramento do vídeo no card (object-position). Padrão: "50% 22%". */
   videoFocus?: string;
+  /** Opcional: fotos extras mostradas na galeria da página do procedimento, depois da foto principal. */
+  extraImages?: { src: string; alt: string; focus?: string }[];
+  /** Opcional: foto horizontal só para o carrossel do topo (no lugar de image). */
+  heroImage?: string;
+  heroFocus?: string;
 };
 
 export const procedures = {
@@ -164,12 +169,22 @@ export const procedures = {
         // PENDENTE: a descrição aprovada só fala da avaliação da pele. Aguardando textos da Dra.
         aspects: ["Pele, na área de interesse definida na avaliação"],
       },
-      image: "https://images.unsplash.com/photo-1761819920857-7edc5e808fd3",
-      alt: "Tratamento estético com aparelho na pele do rosto",
-      focus: "60% 40%",
+      // Foto enviada pela cliente (original em /assets/1correcao.jpeg), com qualidade melhorada no Google Flow
+      // (versão 2K em /assets/flow/jato-plasma-melhorada-2k.jpg).
+      image: "/img/procedimentos/jato-plasma.jpg",
+      alt: "Ponta do aparelho de jato de plasma aplicada na pálpebra, com mãos de luvas",
+      focus: "40% 45%",
+      // Versão horizontal 16:9 para o carrossel do topo (Google Flow; 2K em /assets/flow/jato-plasma-horizontal-2k.jpg).
+      heroImage: "/img/procedimentos/jato-plasma-hero.jpg",
+      heroFocus: "65% 30%",
       // Vídeo de fundo do card (original em /assets/jatoPlasma.mp4; áudio removido).
       video: "/video/jato-plasma.mp4",
       poster: "/video/jato-plasma-poster.jpg",
+      // Variações geradas no Google Flow a partir da foto da cliente (2K em /assets/flow/).
+      extraImages: [
+        { src: "/img/procedimentos/jato-plasma-2.jpg", alt: "Profissional de luvas aplicando o jato de plasma na pálpebra superior, com os olhos da paciente fechados", focus: "50% 40%" },
+        { src: "/img/procedimentos/jato-plasma-3.jpg", alt: "Aplicação do jato de plasma no canto externo do olho, com a paciente deitada e de olhos fechados", focus: "55% 40%" },
+      ],
     },
     {
       slug: "harmonizacao-de-gluteos",
@@ -181,10 +196,14 @@ export const procedures = {
         goal: "Planejamento individual voltado ao contorno e às proporções dos glúteos.",
         aspects: ["Contorno dos glúteos", "Proporções dos glúteos"],
       },
-      // Foto enviada pela cliente (original em /assets/gluteonovaimagem.jfif).
-      image: "/img/procedimentos/gluteos.jpg",
-      alt: "Profissional de luvas realizando aplicação com seringa na região dos glúteos",
-      focus: "50% 45%",
+      // Antes e depois enviado pela cliente, em alta definição e já sem o logo dourado na calcinha
+      // (/assets/2correcaohighd.jpg), com fundo escuro para a moldura 4:5.
+      image: "/img/procedimentos/gluteos-antes-depois-hd.jpg",
+      // Carrossel do topo: o mesmo antes e depois à direita de um fundo escuro 16:9, deixando a esquerda livre para a legenda.
+      heroImage: "/img/procedimentos/gluteos-antes-depois-banner.jpg",
+      heroFocus: "90% 50%",
+      alt: "Antes e depois de harmonização de glúteos, vista posterior",
+      focus: "50% 75%",
       // Vídeo gerado a partir da foto /assets/gluteonovaimagem.jfif (aproximação lenta, loop de 8 s).
       video: "/video/gluteos-aplicacao.mp4",
       poster: "/video/gluteos-aplicacao-poster.jpg",
@@ -199,9 +218,11 @@ export const procedures = {
       content: {
         aspects: ["Áreas de gordura localizada que incomodam você"],
       },
-      image: "https://images.unsplash.com/photo-1761819922058-d15028ed9817",
-      alt: "Tratamento corporal com aparelho na região do abdômen",
-      focus: "40% 50%",
+      // Foto específica do procedimento enviada pela cliente (original em /assets/4correcao.jpeg); também usada no carrossel do topo.
+      image: "/img/procedimentos/gordura-localizada.jpg",
+      alt: "Mãos com luvas aplicando injeção no abdômen marcado com grade e pontos brancos",
+      focus: "62% 50%",
+      heroFocus: "60% 45%",
       // Vídeo de fundo do card (original em /assets/gorduralocalizada.mp4; áudio removido).
       video: "/video/gordura-localizada.mp4",
       poster: "/video/gordura-localizada-poster.jpg",
@@ -216,9 +237,14 @@ export const procedures = {
       content: {
         aspects: ["Depressões da pele associadas à celulite"],
       },
-      image: "https://images.unsplash.com/photo-1790244561081-b3f7dddc32e8",
-      alt: "Cuidado corporal nas pernas com rolo de massagem de madeira",
-      focus: "50% 50%",
+      // Foto real do procedimento enviada pela cliente (original em /assets/3correcao.jpeg),
+      // sem o logo dourado na calcinha (versão limpa em /assets/3correcao-sem-logo.jpg).
+      image: "/img/procedimentos/subcisao.jpg",
+      alt: "Mãos com luvas marcando a depressão da pele no glúteo e aplicando a subcisão com seringa",
+      focus: "50% 65%",
+      // Carrossel do topo: a mesma foto à direita, sobre um fundo desfocado dela mesma.
+      heroImage: "/img/procedimentos/subcisao-banner.jpg",
+      heroFocus: "92% 50%",
       // Vídeo gerado a partir da foto /assets/celulite.jfif (aproximação lenta na lupa, em loop de 8 s).
       video: "/video/celulite.mp4",
       poster: "/video/celulite-poster.jpg",
@@ -233,9 +259,14 @@ export const procedures = {
       content: {
         aspects: ["Vasinhos superficiais da pele"],
       },
-      image: "https://images.unsplash.com/photo-1773840356557-f8617677f2d9",
-      alt: "Pernas femininas em fundo neutro",
-      focus: "50% 40%",
+      // Foto do procedimento enviada pela cliente (original em /assets/5correcao.jpeg, 588×390),
+      // restaurada em alta no Google Flow (2K em /assets/flow/microvasos-restaurada-2k.jpg).
+      image: "/img/procedimentos/microvasos-hd.jpg",
+      alt: "Mãos com luvas azuis aplicando seringa sobre vasinhos superficiais na perna",
+      focus: "55% 50%",
+      // Versão horizontal 16:9 da mesma cena para o carrossel do topo (Google Flow; 2K em /assets/flow/microvasos-horizontal-2k.jpg).
+      heroImage: "/img/procedimentos/microvasos-hero.jpg",
+      heroFocus: "65% 45%",
       // Vídeo gerado a partir da foto /assets/microvasinho.jfif (aproximação lenta na lupa, em loop de 8 s).
       video: "/video/microvasos.mp4",
       poster: "/video/microvasos-poster.jpg",
