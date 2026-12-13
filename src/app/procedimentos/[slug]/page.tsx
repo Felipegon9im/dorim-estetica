@@ -54,7 +54,7 @@ function Block({ f }: { f: Field }) {
   return (
     <div className="pd-block">
       <h3 className="pd-h3">{f.title}</h3>
-      {f.text && <p>{f.text}</p>}
+      {f.text?.split("\n\n").map((t) => <p key={t}>{t}</p>)}
       {f.list?.length ? <ul className="pd-list">{f.list.map((li) => <li key={li}>{li}</li>)}</ul> : null}
     </div>
   );

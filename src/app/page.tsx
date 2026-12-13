@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import AboutSlides from "@/components/AboutSlides";
 import { site, hero, highlights, procedures, steps, about, closing, mapsEmbed } from "@/content/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -99,7 +100,12 @@ export default function Home() {
             <figure className="about-media rv">
               <div className="about-frame">
                 {about.photo ? (
-                  <Image src={about.photo} alt={about.photoAlt} fill sizes="(max-width: 900px) 80vw, 480px" style={{ objectFit: "cover", objectPosition: about.photoFocus }} />
+                  <AboutSlides
+                    photos={[
+                      { src: about.photo, alt: about.photoAlt, focus: about.photoFocus },
+                      ...about.extraPhotos,
+                    ]}
+                  />
                 ) : (
                   <div className="about-placeholder">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -113,8 +119,9 @@ export default function Home() {
             <div className="about-copy">
               <p className="kicker rv">{about.kicker}</p>
               <h2 id="about-title" className="rv" style={d(1)}>{site.name}</h2>
-              <p className="about-role rv" style={d(1)}>{site.role}</p>
+              <p className="about-role rv" style={d(1)}>{site.role} | <span className="about-coren">{site.coren}</span></p>
               <p className="about-text rv" style={d(2)}>{about.text}</p>
+              <p className="about-text2 rv" style={d(2)}>{about.text2}</p>
               <dl className="about-facts rv" style={d(3)}>
                 {about.facts.map((f) => (
                   <div key={f.label}>

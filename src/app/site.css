@@ -323,7 +323,13 @@ figure { margin: 0; }
 .about-frame { transition: clip-path 1.4s var(--ease); }
 .rv-on .about-media.rv .about-frame { clip-path: inset(18% 0 0 0 round 50% 50% 0 0 / 28% 28% 0 0); }
 .rv-on .about-media.rv.in .about-frame { clip-path: inset(0 0 0 0 round 50% 50% 0 0 / 28% 28% 0 0); }
-.about-frame img { transition: transform 1.6s var(--ease); }
+.about-frame img { transition: transform 1.6s var(--ease), opacity 1.2s var(--ease); }
+.about-slide { opacity: 0; }
+.about-slide.is-on { opacity: 1; }
+.about-dots { position: absolute; left: 50%; bottom: 16px; z-index: 2; display: flex; gap: 8px; transform: translateX(-50%); }
+.about-dots button { width: 22px; height: 3px; padding: 0; border: 0; border-radius: 2px; background: rgba(251, 248, 240, 0.55); cursor: pointer; transition: background-color .3s, width .3s; }
+.about-dots button[aria-pressed="true"] { width: 34px; background: var(--offwhite); }
+.about-dots button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .about-media:hover .about-frame img { transform: scale(1.03); }
 .about-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; }
 .about-facts div { padding: 18px 0; border-top: 1px solid var(--line); }
@@ -337,6 +343,9 @@ figure { margin: 0; }
   font: 400 clamp(20px, 1.9vw, 25px)/1.55 var(--serif); color: var(--ink); max-width: 30em;
   padding-left: 28px; border-left: 1px solid var(--gold); margin-bottom: 40px;
 }
+.about-coren { color: #1D4E9E; font-weight: 600; }
+.about-text:has(+ .about-text2) { margin-bottom: 24px; }
+.about-text2 { font-size: 16px; line-height: 1.7; color: var(--soft); max-width: 36em; padding-left: 29px; margin-bottom: 36px; }
 
 @media (max-width: 900px) {
   .about-grid { grid-template-columns: 1fr; }
@@ -637,6 +646,7 @@ figure { margin: 0; }
 .pd-block { padding: clamp(24px, 2.4vw, 32px); background: var(--offwhite); border-radius: 18px; }
 .pd-h3 { font: 400 clamp(21px, 1.8vw, 25px)/1.2 var(--serif); margin-bottom: 12px; }
 .pd-block p, .pd-eval-text p, .pd-steps p { color: var(--soft); font-size: 16.5px; line-height: 1.7; max-width: 38em; }
+.pd-block p + p { margin-top: 14px; }
 .pd-list { display: grid; gap: 10px; }
 .pd-list li { position: relative; padding-left: 26px; color: var(--ink); font-size: 16.5px; line-height: 1.6; }
 .pd-list li::before { content: ""; position: absolute; left: 0; top: .8em; width: 12px; height: 1px; background: var(--gold); }

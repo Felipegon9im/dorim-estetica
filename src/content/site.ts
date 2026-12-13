@@ -7,6 +7,7 @@
 export const site = {
   name: "Dra. Doriam Silva",
   role: "Enfermeira Esteta",
+  coren: "COREN-SC 566.392", // confirmado pela cliente (correção 7, 2026-12-13)
   city: "Florianópolis",
   state: "SC",
   url: "https://www.dradoriamsilva.com.br", // PROVISÓRIO: domínio final (usado no SEO e no sitemap)
@@ -102,7 +103,7 @@ export const highlights = [
 export type ProcContent = {
   /** Entenda o procedimento */
   what?: string;          // O que é?
-  how?: string;           // Como funciona?
+  how?: string;           // Como funciona? (textos: parágrafos separados por "\n\n")
   goal?: string;          // Qual é o objetivo?
   aspects?: string[];     // Quais aspectos estéticos busca abordar?
   /** Importância e benefícios (sem garantir resultados) */
@@ -190,9 +191,12 @@ export const procedures = {
       slug: "harmonizacao-de-gluteos",
       name: "Harmonização de glúteos",
       cat: "Corporal",
-      desc: "Planejamento individual voltado ao contorno e às proporções dos glúteos.",
+      // Frase de abertura enviada pela Dra. (2026-12-13).
+      desc: "Contorno, projeção e proporção em um plano de tratamento pensado para a sua anatomia.",
       msg: "Olá, Dra. Doriam! Gostaria de informações sobre harmonização de glúteos.",
       content: {
+        // Texto enviado pela Dra. (2026-12-13).
+        how: "A harmonização de glúteos começa com uma avaliação individualizada. Na primeira consulta, conversamos sobre o que você deseja valorizar e avalio o formato, a projeção e as assimetrias da região, considerando como o contorno dos glúteos se integra à cintura, aos quadris e ao restante da silhueta.",
         goal: "Planejamento individual voltado ao contorno e às proporções dos glúteos.",
         aspects: ["Contorno dos glúteos", "Proporções dos glúteos"],
       },
@@ -216,6 +220,11 @@ export const procedures = {
       desc: "Avaliação das áreas que incomodam você e orientação sobre as opções de tratamento.",
       msg: "Olá, Dra. Doriam! Gostaria de informações sobre tratamento de gordura localizada.",
       content: {
+        // Texto enviado pela Dra. (2026-12-13). Parágrafos separados por linha em branco (\n\n).
+        how:
+          "O tratamento começa com uma avaliação individualizada do contorno corporal. Nessa consulta, conversamos sobre as regiões que você deseja tratar e seus objetivos. Avalio as características da pele e do tecido adiposo e considero seu histórico de saúde para definir quais técnicas são adequadas ao seu caso.\n\n" +
+          "Com base nessa avaliação, elaboro um plano de tratamento que pode incluir aplicação de enzimas, ultrassom e drenagem linfática, conforme a indicação de cada técnica. Antes de iniciar, explico como será cada etapa, a estimativa de sessões, os cuidados e os resultados que podemos esperar.\n\n" +
+          "Ao longo do tratamento, acompanho a evolução das áreas tratadas e ajusto o plano conforme sua resposta.",
         aspects: ["Áreas de gordura localizada que incomodam você"],
       },
       // Foto específica do procedimento enviada pela cliente (original em /assets/4correcao.jpeg); também usada no carrossel do topo.
@@ -309,11 +318,22 @@ export const about = {
     { label: "Formação", text: "Enfermagem · Pós-graduação em Estética Avançada" },
     { label: "Atendimento", text: "Consultório na Agronômica, Florianópolis" },
   ],
-  text: "Sou enfermeira, com pós-graduação em Estética Avançada. Na avaliação, conversamos sobre seus objetivos, seu histórico de saúde e os cuidados envolvidos para definir um plano individual.",
+  // Texto enviado pela cliente (correção 7).
+  text: "Sou enfermeira com pós-graduação em Estética Avançada. Meu atendimento começa com uma avaliação individualizada para compreender seus objetivos e planejar um cuidado que valorize suas características naturais.",
+  text2: "Minha formação complementar inclui harmonização glútea, subcisão para celulite, toxina botulínica (Botox), jato de plasma, PEIM para secagem de microvasos e tratamento de gordura localizada.",
   /** Foto profissional da Dra. (original em /assets/Dra.png; esta versão tem uma faixa extra no topo para o arco não cortar a cabeça). photoFocus ajusta o enquadramento. */
   photo: "/img/dra-doriam-frame.jpg",
   photoAlt: "Dra. Doriam Silva, de blazer branco, preparando uma aplicação em seu consultório",
   photoFocus: "50% 0%",
+  /** Fotos que se alternam com a principal (fade a cada 5 s). */
+  extraPhotos: [
+    {
+      // Enviada pela Dra. (print original em /assets/6correcao.jpeg).
+      src: "/img/dra-doriam-balanco.jpg",
+      alt: "Dra. Doriam Silva sorrindo, sentada num balanço decorado com flores cor-de-rosa",
+      focus: "50% 62%",
+    },
+  ],
 };
 
 export const closing = {
